@@ -12,22 +12,19 @@ struct ScoreboardView: View {
     var body: some View {
         GeometryReader { geo in
             let half = geo.size.height / 2
-            let scoreSize = min(geo.size.width * 0.38, 84)
+            let scoreSize = min(geo.size.width * 0.46, geo.size.height * 0.28, 96)
+            let subSize = max(11, scoreSize * 0.22)
 
             ZStack {
                 VStack(spacing: 0) {
-                    teamHalf(
-                        score: model.homeScore,
-                        height: half,
-                        scoreSize: scoreSize,
-                        background: ScoreboardPalette.homeBackground
-                    )
-                    teamHalf(
-                        score: model.awayScore,
-                        height: geo.size.height - half,
-                        scoreSize: scoreSize,
-                        background: ScoreboardPalette.awayBackground
-                    )
+                    switch model.profile {
+                    case .general:
+                        generalHalf(score: model.homeScore, height: half, scoreSize: scoreSize, isHome: true)
+                        generalHalf(score: model.awayScore, height: geo.size.height - half, scoreSize: scoreSize, isHome: false)
+                    case .tennis:
+                        tennisHalf(state: model.tennis, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
+                        tennisHalf(state: model.tennis, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
+                    }
                 }
                 .opacity(isLuminanceReduced ? 0.92 : 1.0)
 
@@ -37,22 +34,55 @@ struct ScoreboardView: View {
                     .simultaneousGesture(longPressGesture)
             }
             .frame(width: geo.size.width, height: geo.size.height)
+            .overlay(alignment: .bottomTrailing) {
+                NavigationLink {
+                    ProfilePickerView(model: model)
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 34, height: 34)
+                        .background(.black.opacity(0.38), in: Circle())
+                        .overlay(Circle().strokeBorder(Color.white.opacity(0.35), lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Mode")
+                .padding(.trailing, 8)
+                .padding(.bottom, 8)
+            }
         }
         .ignoresSafeArea()
-        .alert("Reset scores?", isPresented: $showResetConfirmation) {
+        .toolbar(.hidden, for: .navigationBar)
+        .alert(resetTitle, isPresented: $showResetConfirmation) {
             Button("Cancel", role: .cancel) {}
             Button("Reset", role: .destructive) {
                 model.reset()
                 playHaptic(.success)
             }
         } message: {
-            Text("This clears both sides and cannot be undone.")
+            Text(resetMessage)
         }
     }
 
-    private func teamHalf(score: Int, height: CGFloat, scoreSize: CGFloat, background: Color) -> some View {
+    private var resetTitle: String {
+        switch model.profile {
+        case .general: return "Reset scores?"
+        case .tennis: return "Reset match?"
+        }
+    }
+
+    private var resetMessage: String {
+        switch model.profile {
+        case .general:
+            return "This clears both sides and cannot be undone."
+        case .tennis:
+            return "This clears games, sets, and the current point score."
+        }
+    }
+
+    private func generalHalf(score: Int, height: CGFloat, scoreSize: CGFloat, isHome: Bool) -> some View {
         ZStack {
-            background
+            isHome ? ScoreboardPalette.homeBackground : ScoreboardPalette.awayBackground
             Text("\(score)")
                 .font(.system(size: scoreSize, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
@@ -63,6 +93,33 @@ struct ScoreboardView: View {
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
     }
 
+    private func tennisHalf(state: TennisMatchState, height: CGFloat, scoreSize: CGFloat, subSize: CGFloat, isHome: Bool) -> some View {
+        ZStack {
+            isHome ? ScoreboardPalette.homeBackground : ScoreboardPalette.awayBackground
+            VStack(spacing: 3) {
+                Text(state.primaryLabel(isHome: isHome))
+                    .font(.system(size: state.matchComplete ? scoreSize * 0.55 : scoreSize, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .minimumScaleFactor(0.4)
+                    .lineLimit(1)
+                Text(state.detailLine(isHome: isHome))
+                    .font(.system(size: subSize, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .minimumScaleFactor(0.65)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(.horizontal, 4)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(accessibilityTennis(state: state, isHome: isHome))
+        }
+        .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
+    }
+
+    private func accessibilityTennis(state: TennisMatchState, isHome: Bool) -> String {
+        "\(state.primaryLabel(isHome: isHome)), \(state.detailLine(isHome: isHome))"
+    }
+
     private var dragGesture: some Gesture {
         DragGesture(minimumDistance: 22)
             .onEnded { value in
@@ -70,13 +127,15 @@ struct ScoreboardView: View {
                 let dy = value.translation.height
                 if abs(dy) >= abs(dx) {
                     if dy < -swipeThreshold {
+                        if model.profile == .tennis, model.tennis.matchComplete { return }
                         model.pointHome()
-                        playHaptic(.directionUp)
+                        playHaptic(.success)
                         return
                     }
                     if dy > swipeThreshold {
+                        if model.profile == .tennis, model.tennis.matchComplete { return }
                         model.pointAway()
-                        playHaptic(.directionDown)
+                        playHaptic(.stop)
                         return
                     }
                 } else if dx < -swipeThreshold {
@@ -106,6 +165,19 @@ struct ScoreboardView: View {
 private enum ScoreboardPalette {
     static let homeBackground = Color(red: 0.0, green: 0.35, blue: 0.95)
     static let awayBackground = Color(red: 0.95, green: 0.22, blue: 0.21)
+}
+
+extension TennisMatchState {
+    func detailLine(isHome: Bool) -> String {
+        if matchComplete {
+            return "Final \(homeSets)–\(awaySets) sets"
+        }
+        if inTiebreak {
+            return "Tiebreak · \(homeSets)–\(awaySets) sets"
+        }
+        let g = isHome ? homeGames : awayGames
+        return "\(g) games · \(homeSets)–\(awaySets) sets"
+    }
 }
 
 #Preview {

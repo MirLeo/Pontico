@@ -2,6 +2,17 @@
 
 Standalone Apple Watch scorekeeper: **blue** = home (top), **red** = away (bottom). Large white scores tuned for wrist visibility.
 
+## Profiles (modes)
+
+Open **Mode** from the **slider** button in the **bottom-right** corner of the scoreboard (over the away / lower half). Swipe **left** on the scoreboard is only for **undo**, not for changing screens.
+
+| Profile | Behavior |
+|--------|----------|
+| **General** | Simple running totals (same as before). |
+| **Tennis** | Point-by-point tennis: 0/15/30/40, deuce and advantage, games per set, **tiebreak at 6–6**, **best of three sets** (first to two sets). Same gestures; long-press reset clears the whole match. |
+
+Each profile keeps its **own** score state and undo history. Your selected profile is remembered after relaunch.
+
 ## Gestures
 
 | Gesture | Action |

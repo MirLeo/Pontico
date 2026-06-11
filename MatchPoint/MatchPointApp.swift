@@ -6,7 +6,9 @@ struct MatchPointApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ScoreboardView(model: scoreModel)
+            NavigationStack {
+                ScoreboardView(model: scoreModel)
+            }
         }
     }
 }
