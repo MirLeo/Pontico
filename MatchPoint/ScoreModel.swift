@@ -4,6 +4,9 @@ import Foundation
 final class ScoreModel: ObservableObject {
     @Published private(set) var profile: ScoreProfile = .general
 
+    /// Optional HealthKit workout session (see `WorkoutSessionManager`) for workout-style background behavior during play.
+    @Published private(set) var keepWatchActiveWithWorkoutSession = false
+
     @Published private(set) var homeScore: Int = 0
     @Published private(set) var awayScore: Int = 0
 
@@ -16,6 +19,7 @@ final class ScoreModel: ObservableObject {
 
     private enum Keys {
         static let profile = "MatchPoint.profile"
+        static let keepWorkoutSession = "MatchPoint.keepWorkoutSession"
         static let generalHome = "MatchPoint.general.home"
         static let generalAway = "MatchPoint.general.away"
         static let generalHistory = "MatchPoint.general.history"
@@ -40,6 +44,12 @@ final class ScoreModel: ObservableObject {
     func setProfile(_ newProfile: ScoreProfile) {
         profile = newProfile
         defaults.set(newProfile.rawValue, forKey: Keys.profile)
+    }
+
+    func setKeepWatchActiveWithWorkoutSession(_ enabled: Bool) {
+        guard enabled != keepWatchActiveWithWorkoutSession else { return }
+        keepWatchActiveWithWorkoutSession = enabled
+        defaults.set(enabled, forKey: Keys.keepWorkoutSession)
     }
 
     func pointHome() {
@@ -159,6 +169,8 @@ final class ScoreModel: ObservableObject {
            let decoded = try? JSONDecoder().decode([TennisMatchState].self, from: data) {
             tennisHistory = decoded
         }
+
+        keepWatchActiveWithWorkoutSession = defaults.bool(forKey: Keys.keepWorkoutSession)
     }
 
     private func migrateLegacyIfNeeded() {
