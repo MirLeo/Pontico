@@ -34,4 +34,4 @@ Add your Watch app icons in **Assets.xcassets → AppIcon** (1024×1024 marketin
 
 ## Does this need an iPhone app?
 
-**No.** This is a standalone watchOS app. An iPhone companion is optional if you later want sync, remote control, or richer settings.
+**No.** This is a standalone watchOS app (`WKWatchOnly` is set in the generated Info.plist). An iPhone companion is optional if you later want sync, remote control, or richer settings.
