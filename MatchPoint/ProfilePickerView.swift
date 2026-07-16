@@ -105,7 +105,7 @@ struct ProfilePickerView: View {
         case .swipe:
             return "Swipe up for home, down for away, left to undo."
         case .doubleHandTap:
-            return "Double hand tap adds a home point. Swipe down for away, left to undo. Wrist must be oriented with the watch face toward you."
+            return "Double hand tap adds a home point. Swipe down for away, left to undo. Wrist must be roughly vertical (tap-ready pose)."
         }
     }
 

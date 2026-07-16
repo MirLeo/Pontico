@@ -19,6 +19,7 @@
 		B0010000000000000000000E /* ScoreInputMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000E /* ScoreInputMethod.swift */; };
 		B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */; };
 		B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000011 /* DoubleTapDebugOverlay.swift */; };
+		B00100000000000000000012 /* OrientationGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000012 /* OrientationGate.swift */; };
 		B0010000000000000000000B /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000A /* HealthKit.framework */; };
 		B0010000000000000000000F /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000F /* CoreMotion.framework */; };
 		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
@@ -38,6 +39,7 @@
 		F0010000000000000000000E /* ScoreInputMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreInputMethod.swift; sourceTree = "<group>"; };
 		F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugSnapshot.swift; sourceTree = "<group>"; };
 		F00100000000000000000011 /* DoubleTapDebugOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugOverlay.swift; sourceTree = "<group>"; };
+		F00100000000000000000012 /* OrientationGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationGate.swift; sourceTree = "<group>"; };
 		F00100000000000000000009 /* MatchPoint.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatchPoint.entitlements; sourceTree = "<group>"; };
 		F0010000000000000000000A /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		F0010000000000000000000F /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
@@ -80,6 +82,7 @@
 				F0010000000000000000000E /* ScoreInputMethod.swift */,
 				F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */,
 				F00100000000000000000011 /* DoubleTapDebugOverlay.swift */,
+				F00100000000000000000012 /* OrientationGate.swift */,
 				F00100000000000000000009 /* MatchPoint.entitlements */,
 				F00100000000000000000004 /* Assets.xcassets */,
 			);
@@ -174,6 +177,7 @@
 				B0010000000000000000000E /* ScoreInputMethod.swift in Sources */,
 				B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */,
 				B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */,
+				B00100000000000000000012 /* OrientationGate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

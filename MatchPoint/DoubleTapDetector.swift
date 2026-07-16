@@ -1,5 +1,6 @@
 import CoreMotion
 import Foundation
+import simd
 
 struct MotionSample {
     let timestamp: TimeInterval
@@ -9,7 +10,6 @@ struct MotionSample {
 
 /// Streaming port of the notebook double-tap heuristic (orientation gate → Z minima → prominence → pairing).
 final class DoubleTapDetector {
-    var thetaMaxDeg: Double = 40
     var minDepthG: Double = 2.0
     var minDistanceSamples: Int = 5
     var pairMaxSeconds: Double = 0.2
@@ -94,15 +94,9 @@ final class DoubleTapDetector {
 
     private func isGateOpen(motion: CMDeviceMotion) -> Bool {
         let g = motion.gravity
-        let mag = sqrt(g.x * g.x + g.y * g.y + g.z * g.z)
-        guard mag > 1e-6 else {
-            lastGateAngleDeg = 999
-            return false
-        }
-
-        let xDotG = g.x / mag
-        lastGateAngleDeg = acos(max(-1, min(1, xDotG))) * 180 / .pi
-        return lastGateAngleDeg <= thetaMaxDeg && xDotG > 0
+        let result = OrientationGate.evaluate(gravity: SIMD3(g.x, g.y, g.z))
+        lastGateAngleDeg = result.angleDeg
+        return result.isOpen
     }
 
     private func updateGateHysteresis(gateOpen: Bool) {
