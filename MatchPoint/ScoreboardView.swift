@@ -135,7 +135,7 @@ struct ScoreboardView: View {
                 let dy = value.translation.height
                 if abs(dy) >= abs(dx) {
                     if dy < -swipeThreshold {
-                        guard model.inputMethod == .swipe else { return }
+                        guard !model.inputMethod.usesMotionDoubleTap else { return }
                         if model.profile == .tennis, model.tennis.matchComplete { return }
                         model.pointHome()
                         playHaptic(.success)

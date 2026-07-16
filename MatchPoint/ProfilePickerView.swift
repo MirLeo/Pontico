@@ -31,7 +31,7 @@ struct ProfilePickerView: View {
                     )
                 )
             } footer: {
-                Text("Shows live gate, acceleration, and tap events on the scoreboard. Also logs to the Xcode console (filter: DoubleTap) while the watch is connected.")
+                Text("Shows live gate, acceleration, and tap events on the scoreboard (probability/hits in ML mode). Also logs to the Xcode console (filter: DoubleTap) while the watch is connected.")
             }
 
             Section {
@@ -105,7 +105,9 @@ struct ProfilePickerView: View {
         case .swipe:
             return "Swipe up for home, down for away, left to undo."
         case .doubleHandTap:
-            return "Double hand tap adds a home point. Swipe down for away, left to undo. Wrist must be roughly vertical (tap-ready pose)."
+            return "Double hand tap (heuristic) adds a home point. Swipe down for away, left to undo. Wrist must be roughly vertical (tap-ready pose)."
+        case .doubleHandTapML:
+            return "Double hand tap (ML) adds a home point via the Core ML detector. Swipe down for away, left to undo. Wrist must be roughly vertical (tap-ready pose)."
         }
     }
 
@@ -117,7 +119,7 @@ struct ProfilePickerView: View {
         switch model.inputMethod {
         case .swipe:
             return "Swipe up/down for points, left to undo, long-press to reset."
-        case .doubleHandTap:
+        case .doubleHandTap, .doubleHandTapML:
             return "Double hand tap for home, swipe down for away, left to undo, long-press to reset."
         }
     }
@@ -126,7 +128,7 @@ struct ProfilePickerView: View {
         switch model.inputMethod {
         case .swipe:
             return "Same gestures: points within the current game, games and sets update automatically. Tiebreak at 6–6. Best of three sets. Long-press to reset the match."
-        case .doubleHandTap:
+        case .doubleHandTap, .doubleHandTapML:
             return "Double hand tap scores a point for home; swipe down for away. Games and sets update automatically. Tiebreak at 6–6. Long-press to reset the match."
         }
     }

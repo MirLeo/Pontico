@@ -1,9 +1,15 @@
 import Foundation
 import os
 
+enum DoubleTapDetectorKind: String, Equatable {
+    case heuristic
+    case cnn
+}
+
 struct DoubleTapDebugSnapshot: Equatable {
     var isRunning: Bool = false
     var motionAvailable: Bool = true
+    var detectorKind: DoubleTapDetectorKind = .heuristic
 
     var accZ: Double = 0
     var gravityX: Double = 0
@@ -24,6 +30,11 @@ struct DoubleTapDebugSnapshot: Equatable {
     var doubleTapCount: Int = 0
     var lastEvent: String = "—"
 
+    /// CNN-only: last tap probability from Core ML (0…1).
+    var tapProbability: Float = 0
+    /// CNN-only: consecutive hops above threshold.
+    var consecutiveHits: Int = 0
+
     static let empty = DoubleTapDebugSnapshot()
 }
 
@@ -35,16 +46,31 @@ enum DoubleTapDebugLog {
     }
 
     static func snapshot(_ s: DoubleTapDebugSnapshot) {
-        logger.debug(
-            """
-            accZ=\(String(format: "%.3f", s.accZ), privacy: .public)g \
-            angle=\(String(format: "%.1f", s.gateAngleDeg), privacy: .public)° \
-            gate=\(s.gateArmed ? "ARM" : "off", privacy: .public) \
-            streak=\(s.gateStreak, privacy: .public) \
-            state=\(s.tapStateLabel, privacy: .public) \
-            taps=\(s.singleTapCount, privacy: .public)/\(s.doubleTapCount, privacy: .public) \
-            last=\(s.lastEvent, privacy: .public)
-            """
-        )
+        switch s.detectorKind {
+        case .heuristic:
+            logger.debug(
+                """
+                [heur] accZ=\(String(format: "%.3f", s.accZ), privacy: .public)g \
+                angle=\(String(format: "%.1f", s.gateAngleDeg), privacy: .public)° \
+                gate=\(s.gateArmed ? "ARM" : "off", privacy: .public) \
+                streak=\(s.gateStreak, privacy: .public) \
+                state=\(s.tapStateLabel, privacy: .public) \
+                taps=\(s.singleTapCount, privacy: .public)/\(s.doubleTapCount, privacy: .public) \
+                last=\(s.lastEvent, privacy: .public)
+                """
+            )
+        case .cnn:
+            logger.debug(
+                """
+                [ml] accZ=\(String(format: "%.3f", s.accZ), privacy: .public)g \
+                angle=\(String(format: "%.1f", s.gateAngleDeg), privacy: .public)° \
+                gate=\(s.gateArmed ? "OPEN" : "off", privacy: .public) \
+                p=\(String(format: "%.2f", s.tapProbability), privacy: .public) \
+                hits=\(s.consecutiveHits, privacy: .public) \
+                taps=\(s.doubleTapCount, privacy: .public) \
+                last=\(s.lastEvent, privacy: .public)
+                """
+            )
+        }
     }
 }

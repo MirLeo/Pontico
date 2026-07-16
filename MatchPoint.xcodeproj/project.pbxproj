@@ -20,8 +20,12 @@
 		B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */; };
 		B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000011 /* DoubleTapDebugOverlay.swift */; };
 		B00100000000000000000012 /* OrientationGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000012 /* OrientationGate.swift */; };
+		B00100000000000000000013 /* MotionRingBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000013 /* MotionRingBuffer.swift */; };
+		B00100000000000000000014 /* DoubleTapCNNDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000014 /* DoubleTapCNNDetector.swift */; };
+		B00100000000000000000015 /* TapCNN.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000015 /* TapCNN.mlpackage */; };
 		B0010000000000000000000B /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000A /* HealthKit.framework */; };
 		B0010000000000000000000F /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000F /* CoreMotion.framework */; };
+		B00100000000000000000016 /* CoreML.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F00100000000000000000016 /* CoreML.framework */; };
 		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -40,9 +44,13 @@
 		F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugSnapshot.swift; sourceTree = "<group>"; };
 		F00100000000000000000011 /* DoubleTapDebugOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugOverlay.swift; sourceTree = "<group>"; };
 		F00100000000000000000012 /* OrientationGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationGate.swift; sourceTree = "<group>"; };
+		F00100000000000000000013 /* MotionRingBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionRingBuffer.swift; sourceTree = "<group>"; };
+		F00100000000000000000014 /* DoubleTapCNNDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapCNNDetector.swift; sourceTree = "<group>"; };
+		F00100000000000000000015 /* TapCNN.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = TapCNN.mlpackage; sourceTree = "<group>"; };
 		F00100000000000000000009 /* MatchPoint.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatchPoint.entitlements; sourceTree = "<group>"; };
 		F0010000000000000000000A /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		F0010000000000000000000F /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		F00100000000000000000016 /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
 		F00100000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -53,6 +61,7 @@
 			files = (
 				B0010000000000000000000B /* HealthKit.framework in Frameworks */,
 				B0010000000000000000000F /* CoreMotion.framework in Frameworks */,
+				B00100000000000000000016 /* CoreML.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,6 +92,9 @@
 				F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */,
 				F00100000000000000000011 /* DoubleTapDebugOverlay.swift */,
 				F00100000000000000000012 /* OrientationGate.swift */,
+				F00100000000000000000013 /* MotionRingBuffer.swift */,
+				F00100000000000000000014 /* DoubleTapCNNDetector.swift */,
+				F00100000000000000000015 /* TapCNN.mlpackage */,
 				F00100000000000000000009 /* MatchPoint.entitlements */,
 				F00100000000000000000004 /* Assets.xcassets */,
 			);
@@ -155,6 +167,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B00100000000000000000004 /* Assets.xcassets in Resources */,
+				B00100000000000000000015 /* TapCNN.mlpackage in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,6 +191,8 @@
 				B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */,
 				B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */,
 				B00100000000000000000012 /* OrientationGate.swift in Sources */,
+				B00100000000000000000013 /* MotionRingBuffer.swift in Sources */,
+				B00100000000000000000014 /* DoubleTapCNNDetector.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

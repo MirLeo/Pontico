@@ -2,12 +2,13 @@ import Combine
 import CoreMotion
 import Foundation
 
-/// Runs `DoubleTapDetector` on device-motion updates when double-hand-tap input is enabled.
+/// Runs heuristic or CNN double-tap detection on device-motion updates.
 final class DoubleTapMotionService: ObservableObject {
     @Published private(set) var debugSnapshot = DoubleTapDebugSnapshot.empty
 
     private let motionManager = CMMotionManager()
-    private let detector = DoubleTapDetector()
+    private let heuristicDetector = DoubleTapDetector()
+    private let cnnDetector = DoubleTapCNNDetector()
     private let motionQueue: OperationQueue = {
         let q = OperationQueue()
         q.name = "MatchPoint.DoubleTapMotion"
@@ -21,17 +22,23 @@ final class DoubleTapMotionService: ObservableObject {
     var consoleLoggingEnabled = false
 
     private(set) var isRunning = false
+    private(set) var detectorKind: DoubleTapDetectorKind = .heuristic
     private var lastConsoleLogTime: TimeInterval = 0
     private let consoleLogInterval: TimeInterval = 0.5
 
     init() {
-        detector.onDoubleTap = { [weak self] _, _ in
+        heuristicDetector.onDoubleTap = { [weak self] _, _ in
+            DispatchQueue.main.async {
+                self?.onDoubleTap?()
+            }
+        }
+        cnnDetector.onDoubleTap = { [weak self] _ in
             DispatchQueue.main.async {
                 self?.onDoubleTap?()
             }
         }
 
-        detector.onDebugSnapshot = { [weak self] snapshot in
+        let publishSnapshot: (DoubleTapDebugSnapshot) -> Void = { [weak self] snapshot in
             guard let self else { return }
             DispatchQueue.main.async {
                 var merged = snapshot
@@ -41,16 +48,24 @@ final class DoubleTapMotionService: ObservableObject {
                 self.maybeLogToConsole(merged)
             }
         }
+        heuristicDetector.onDebugSnapshot = publishSnapshot
+        cnnDetector.onDebugSnapshot = publishSnapshot
 
-        detector.onDebugEvent = { [weak self] message in
+        let publishEvent: (String) -> Void = { [weak self] message in
             guard let self, self.consoleLoggingEnabled else { return }
             DoubleTapDebugLog.info(message)
         }
+        heuristicDetector.onDebugEvent = publishEvent
+        cnnDetector.onDebugEvent = publishEvent
     }
 
-    /// Start motion when scoring uses double tap and/or debug monitoring is on.
-    func setActive(_ active: Bool) {
+    /// Start/stop motion and select heuristic vs CNN detector.
+    func setActive(_ active: Bool, detectorKind: DoubleTapDetectorKind = .heuristic) {
         if active {
+            if isRunning, self.detectorKind != detectorKind {
+                stop()
+            }
+            self.detectorKind = detectorKind
             start()
         } else {
             stop()
@@ -68,23 +83,33 @@ final class DoubleTapMotionService: ObservableObject {
             return
         }
 
-        detector.reset()
+        heuristicDetector.reset()
+        cnnDetector.reset()
         motionManager.deviceMotionUpdateInterval = 1.0 / 100.0
-        motionManager.startDeviceMotionUpdates(to: motionQueue) { [weak self] motion, error in
+        motionManager.startDeviceMotionUpdates(
+            using: .xArbitraryZVertical,
+            to: motionQueue
+        ) { [weak self] motion, error in
             guard let self else { return }
             if let error {
                 DoubleTapDebugLog.info("motion error: \(error.localizedDescription)")
                 return
             }
             guard let motion else { return }
-            self.detector.process(motion)
+            switch self.detectorKind {
+            case .heuristic:
+                self.heuristicDetector.process(motion)
+            case .cnn:
+                self.cnnDetector.process(motion)
+            }
         }
         isRunning = true
-        DoubleTapDebugLog.info("motion started")
+        DoubleTapDebugLog.info("motion started (\(detectorKind.rawValue))")
         DispatchQueue.main.async {
             var s = self.debugSnapshot
             s.isRunning = true
             s.motionAvailable = true
+            s.detectorKind = self.detectorKind
             s.lastEvent = "motion started"
             self.debugSnapshot = s
         }
@@ -93,7 +118,8 @@ final class DoubleTapMotionService: ObservableObject {
     private func stop() {
         guard isRunning else { return }
         motionManager.stopDeviceMotionUpdates()
-        detector.reset()
+        heuristicDetector.reset()
+        cnnDetector.reset()
         isRunning = false
         DoubleTapDebugLog.info("motion stopped")
         DispatchQueue.main.async {

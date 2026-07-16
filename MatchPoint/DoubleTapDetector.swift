@@ -227,6 +227,7 @@ final class DoubleTapDetector {
         }
 
         let snapshot = DoubleTapDebugSnapshot(
+            detectorKind: .heuristic,
             accZ: lastAccZ,
             gravityX: lastGravity.x,
             gravityY: lastGravity.y,

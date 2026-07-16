@@ -50,7 +50,7 @@ private struct RootView: View {
 
     private func wireDoubleTapScoring() {
         doubleTapMotion.onDoubleTap = { [scoreModel] in
-            guard scoreModel.inputMethod == .doubleHandTap else { return }
+            guard scoreModel.inputMethod.usesMotionDoubleTap else { return }
             if scoreModel.profile == .tennis, scoreModel.tennis.matchComplete { return }
             scoreModel.pointHome()
             WKInterfaceDevice.current().play(.success)
@@ -58,9 +58,10 @@ private struct RootView: View {
     }
 
     private func syncDoubleTapMotion() {
-        let needsMotion = scoreModel.inputMethod == .doubleHandTap || scoreModel.debugDoubleTapMonitoring
+        let needsMotion = scoreModel.inputMethod.usesMotionDoubleTap || scoreModel.debugDoubleTapMonitoring
+        let kind = scoreModel.inputMethod.motionDetectorKind ?? .heuristic
         doubleTapMotion.consoleLoggingEnabled = scoreModel.debugDoubleTapMonitoring
-        doubleTapMotion.setActive(needsMotion)
+        doubleTapMotion.setActive(needsMotion, detectorKind: kind)
     }
 
     private func syncWorkoutSessionIfNeeded() {
