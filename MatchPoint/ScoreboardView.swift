@@ -3,6 +3,7 @@ import WatchKit
 
 struct ScoreboardView: View {
     @ObservedObject var model: ScoreModel
+    @EnvironmentObject private var doubleTapMotion: DoubleTapMotionService
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     @State private var showResetConfirmation = false
@@ -34,6 +35,13 @@ struct ScoreboardView: View {
                     .simultaneousGesture(longPressGesture)
             }
             .frame(width: geo.size.width, height: geo.size.height)
+            .overlay(alignment: .topLeading) {
+                if model.debugDoubleTapMonitoring {
+                    DoubleTapDebugOverlay(snapshot: doubleTapMotion.debugSnapshot)
+                        .padding(.leading, 6)
+                        .padding(.top, 6)
+                }
+            }
             .overlay(alignment: .bottomTrailing) {
                 NavigationLink {
                     ProfilePickerView(model: model)
@@ -127,6 +135,7 @@ struct ScoreboardView: View {
                 let dy = value.translation.height
                 if abs(dy) >= abs(dx) {
                     if dy < -swipeThreshold {
+                        guard model.inputMethod == .swipe else { return }
                         if model.profile == .tennis, model.tennis.matchComplete { return }
                         model.pointHome()
                         playHaptic(.success)
@@ -182,4 +191,5 @@ extension TennisMatchState {
 
 #Preview {
     ScoreboardView(model: ScoreModel())
+        .environmentObject(DoubleTapMotionService())
 }

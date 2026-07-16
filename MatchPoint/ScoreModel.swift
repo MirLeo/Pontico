@@ -7,6 +7,11 @@ final class ScoreModel: ObservableObject {
     /// Optional HealthKit workout session (see `WorkoutSessionManager`) for workout-style background behavior during play.
     @Published private(set) var keepWatchActiveWithWorkoutSession = false
 
+    @Published private(set) var inputMethod: ScoreInputMethod = .swipe
+
+    /// Live double-tap diagnostics overlay + console logging (see Mode → Input).
+    @Published private(set) var debugDoubleTapMonitoring = false
+
     @Published private(set) var homeScore: Int = 0
     @Published private(set) var awayScore: Int = 0
 
@@ -20,6 +25,8 @@ final class ScoreModel: ObservableObject {
     private enum Keys {
         static let profile = "MatchPoint.profile"
         static let keepWorkoutSession = "MatchPoint.keepWorkoutSession"
+        static let inputMethod = "MatchPoint.inputMethod"
+        static let debugDoubleTapMonitoring = "MatchPoint.debugDoubleTapMonitoring"
         static let generalHome = "MatchPoint.general.home"
         static let generalAway = "MatchPoint.general.away"
         static let generalHistory = "MatchPoint.general.history"
@@ -50,6 +57,18 @@ final class ScoreModel: ObservableObject {
         guard enabled != keepWatchActiveWithWorkoutSession else { return }
         keepWatchActiveWithWorkoutSession = enabled
         defaults.set(enabled, forKey: Keys.keepWorkoutSession)
+    }
+
+    func setInputMethod(_ method: ScoreInputMethod) {
+        guard method != inputMethod else { return }
+        inputMethod = method
+        defaults.set(method.rawValue, forKey: Keys.inputMethod)
+    }
+
+    func setDebugDoubleTapMonitoring(_ enabled: Bool) {
+        guard enabled != debugDoubleTapMonitoring else { return }
+        debugDoubleTapMonitoring = enabled
+        defaults.set(enabled, forKey: Keys.debugDoubleTapMonitoring)
     }
 
     func pointHome() {
@@ -171,6 +190,13 @@ final class ScoreModel: ObservableObject {
         }
 
         keepWatchActiveWithWorkoutSession = defaults.bool(forKey: Keys.keepWorkoutSession)
+
+        if let raw = defaults.string(forKey: Keys.inputMethod),
+           let method = ScoreInputMethod(rawValue: raw) {
+            inputMethod = method
+        }
+
+        debugDoubleTapMonitoring = defaults.bool(forKey: Keys.debugDoubleTapMonitoring)
     }
 
     private func migrateLegacyIfNeeded() {

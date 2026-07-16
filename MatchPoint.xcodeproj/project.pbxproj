@@ -14,7 +14,13 @@
 		B00100000000000000000006 /* TennisMatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000006 /* TennisMatchState.swift */; };
 		B00100000000000000000007 /* ProfilePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000007 /* ProfilePickerView.swift */; };
 		B00100000000000000000008 /* WorkoutSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000008 /* WorkoutSessionManager.swift */; };
+		B0010000000000000000000C /* DoubleTapDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000C /* DoubleTapDetector.swift */; };
+		B0010000000000000000000D /* DoubleTapMotionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000D /* DoubleTapMotionService.swift */; };
+		B0010000000000000000000E /* ScoreInputMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000E /* ScoreInputMethod.swift */; };
+		B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */; };
+		B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000011 /* DoubleTapDebugOverlay.swift */; };
 		B0010000000000000000000B /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000A /* HealthKit.framework */; };
+		B0010000000000000000000F /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000F /* CoreMotion.framework */; };
 		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -27,8 +33,14 @@
 		F00100000000000000000006 /* TennisMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TennisMatchState.swift; sourceTree = "<group>"; };
 		F00100000000000000000007 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePickerView.swift; sourceTree = "<group>"; };
 		F00100000000000000000008 /* WorkoutSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionManager.swift; sourceTree = "<group>"; };
+		F0010000000000000000000C /* DoubleTapDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDetector.swift; sourceTree = "<group>"; };
+		F0010000000000000000000D /* DoubleTapMotionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapMotionService.swift; sourceTree = "<group>"; };
+		F0010000000000000000000E /* ScoreInputMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreInputMethod.swift; sourceTree = "<group>"; };
+		F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugSnapshot.swift; sourceTree = "<group>"; };
+		F00100000000000000000011 /* DoubleTapDebugOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugOverlay.swift; sourceTree = "<group>"; };
 		F00100000000000000000009 /* MatchPoint.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatchPoint.entitlements; sourceTree = "<group>"; };
 		F0010000000000000000000A /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		F0010000000000000000000F /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
 		F00100000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -38,6 +50,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B0010000000000000000000B /* HealthKit.framework in Frameworks */,
+				B0010000000000000000000F /* CoreMotion.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -62,6 +75,11 @@
 				F00100000000000000000006 /* TennisMatchState.swift */,
 				F00100000000000000000007 /* ProfilePickerView.swift */,
 				F00100000000000000000008 /* WorkoutSessionManager.swift */,
+				F0010000000000000000000C /* DoubleTapDetector.swift */,
+				F0010000000000000000000D /* DoubleTapMotionService.swift */,
+				F0010000000000000000000E /* ScoreInputMethod.swift */,
+				F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */,
+				F00100000000000000000011 /* DoubleTapDebugOverlay.swift */,
 				F00100000000000000000009 /* MatchPoint.entitlements */,
 				F00100000000000000000004 /* Assets.xcassets */,
 			);
@@ -151,6 +169,11 @@
 				B00100000000000000000006 /* TennisMatchState.swift in Sources */,
 				B00100000000000000000007 /* ProfilePickerView.swift in Sources */,
 				B00100000000000000000008 /* WorkoutSessionManager.swift in Sources */,
+				B0010000000000000000000C /* DoubleTapDetector.swift in Sources */,
+				B0010000000000000000000D /* DoubleTapMotionService.swift in Sources */,
+				B0010000000000000000000E /* ScoreInputMethod.swift in Sources */,
+				B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */,
+				B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -283,6 +306,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = MatchPoint;
+				INFOPLIST_KEY_NSMotionUsageDescription = "MatchPoint reads motion data to detect double hand tap gestures when that scoring input is enabled.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MatchPoint reads workout data only to manage the optional workout session used during scoring.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MatchPoint saves a workout when Keep watch active is on so the watch can treat your session like an active workout.";
 				INFOPLIST_KEY_UISupportsAlwaysOnDisplay = YES;
@@ -314,6 +338,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = MatchPoint;
+				INFOPLIST_KEY_NSMotionUsageDescription = "MatchPoint reads motion data to detect double hand tap gestures when that scoring input is enabled.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MatchPoint reads workout data only to manage the optional workout session used during scoring.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MatchPoint saves a workout when Keep watch active is on so the watch can treat your session like an active workout.";
 				INFOPLIST_KEY_UISupportsAlwaysOnDisplay = YES;

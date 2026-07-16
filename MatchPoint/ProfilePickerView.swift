@@ -8,6 +8,33 @@ struct ProfilePickerView: View {
     var body: some View {
         List {
             Section {
+                Picker("Score with", selection: Binding(
+                    get: { model.inputMethod },
+                    set: { model.setInputMethod($0) }
+                )) {
+                    ForEach(ScoreInputMethod.allCases) { method in
+                        Text(method.title).tag(method)
+                    }
+                }
+            } header: {
+                Text("Input")
+            } footer: {
+                Text(inputMethodFooter)
+            }
+
+            Section {
+                Toggle(
+                    "Double-tap debug",
+                    isOn: Binding(
+                        get: { model.debugDoubleTapMonitoring },
+                        set: { model.setDebugDoubleTapMonitoring($0) }
+                    )
+                )
+            } footer: {
+                Text("Shows live gate, acceleration, and tap events on the scoreboard. Also logs to the Xcode console (filter: DoubleTap) while the watch is connected.")
+            }
+
+            Section {
                 Toggle(
                     "Keep watch active",
                     isOn: Binding(
@@ -73,16 +100,35 @@ struct ProfilePickerView: View {
         }
     }
 
+    private var inputMethodFooter: String {
+        switch model.inputMethod {
+        case .swipe:
+            return "Swipe up for home, down for away, left to undo."
+        case .doubleHandTap:
+            return "Double hand tap adds a home point. Swipe down for away, left to undo. Wrist must be oriented with the watch face toward you."
+        }
+    }
+
     private var keepActiveFooter: String {
         "Starts a HealthKit workout (Tennis or Other) for workout-style behavior when the display sleeps. It does not choose which app appears when you raise your wrist—use Watch Settings → General → Return to Clock for that."
     }
 
     private var generalHelp: String {
-        "Swipe up/down for points, left to undo, long-press to reset."
+        switch model.inputMethod {
+        case .swipe:
+            return "Swipe up/down for points, left to undo, long-press to reset."
+        case .doubleHandTap:
+            return "Double hand tap for home, swipe down for away, left to undo, long-press to reset."
+        }
     }
 
     private var tennisHelp: String {
-        "Same gestures: points within the current game, games and sets update automatically. Tiebreak at 6–6. Best of three sets. Long-press to reset the match."
+        switch model.inputMethod {
+        case .swipe:
+            return "Same gestures: points within the current game, games and sets update automatically. Tiebreak at 6–6. Best of three sets. Long-press to reset the match."
+        case .doubleHandTap:
+            return "Double hand tap scores a point for home; swipe down for away. Games and sets update automatically. Tiebreak at 6–6. Long-press to reset the match."
+        }
     }
 }
 
@@ -90,5 +136,6 @@ struct ProfilePickerView: View {
     NavigationStack {
         ProfilePickerView(model: ScoreModel())
             .environmentObject(WorkoutSessionManager())
+            .environmentObject(DoubleTapMotionService())
     }
 }
