@@ -34,11 +34,9 @@ struct DoubleTapDebugOverlay: View {
             case .cnn:
                 Text("p \(snapshot.tapProbability, specifier: "%.2f")  hits \(snapshot.consecutiveHits)  taps \(snapshot.doubleTapCount)")
                     .font(.system(size: 9, weight: .medium, design: .monospaced))
-                if snapshot.inCooldown {
-                    Text("cooldown")
-                        .font(.system(size: 9, design: .monospaced))
-                        .foregroundStyle(.orange)
-                }
+                Text(snapshot.tapStateLabel)
+                    .font(.system(size: 9, design: .monospaced))
+                    .foregroundStyle(snapshot.inCooldown ? .orange : .white.opacity(0.85))
             }
 
             Text(snapshot.lastEvent)

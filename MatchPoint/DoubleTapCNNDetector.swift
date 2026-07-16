@@ -8,8 +8,12 @@ final class DoubleTapCNNDetector {
     let sampleRateHz: Double = 100.0
     let windowSamples: Int = 100
     let hopSeconds: Double = 0.1
+    /// Fire when probability stays above this for `minConsecutivePositiveHops`.
     let tapProbabilityThreshold: Float = 0.5
-    let refractorySeconds: Double = 0.4
+    /// After a fire, require probability to fall below this before re-arming (Schmitt hysteresis).
+    let tapProbabilityResetThreshold: Float = 0.3
+    /// Mute new fires this long after a detection (covers the 1.0s model window).
+    let refractorySeconds: Double = 1.2
     let minConsecutivePositiveHops: Int = 2
 
     var onDoubleTap: ((TimeInterval) -> Void)?
@@ -23,6 +27,8 @@ final class DoubleTapCNNDetector {
     private var lastInferTime: TimeInterval = 0
     private var consecutiveHits = 0
     private var lastFireTime: TimeInterval = -.infinity
+    /// After a fire, stay disarmed until refractory ends and probability resets below the low threshold.
+    private var awaitingProbabilityReset = false
 
     private var lastGateAngleDeg: Double = 0
     private var lastGateRawOpen = false
@@ -46,6 +52,7 @@ final class DoubleTapCNNDetector {
         lastInferTime = 0
         consecutiveHits = 0
         lastFireTime = -.infinity
+        awaitingProbabilityReset = false
         lastProbability = 0
         lastGateAngleDeg = 0
         lastGateRawOpen = false
@@ -78,22 +85,15 @@ final class DoubleTapCNNDetector {
             gx: g.x, gy: g.y, gz: g.z
         )
         buffer.push(sample)
-
-        inCooldown = timestamp - lastFireTime < refractorySeconds
+        updateCooldownFlags(now: timestamp)
 
         guard buffer.count >= windowSamples else {
-            sampleCounter += 1
-            if sampleCounter % snapshotEverySamples == 0 {
-                publishSnapshot(now: timestamp)
-            }
+            publishThrottledSnapshot(now: timestamp)
             return
         }
 
         guard timestamp - lastInferTime >= hopSeconds else {
-            sampleCounter += 1
-            if sampleCounter % snapshotEverySamples == 0 {
-                publishSnapshot(now: timestamp)
-            }
+            publishThrottledSnapshot(now: timestamp)
             return
         }
         lastInferTime = timestamp
@@ -101,18 +101,33 @@ final class DoubleTapCNNDetector {
         guard gate.isOpen else {
             consecutiveHits = 0
             lastProbability = 0
-            sampleCounter += 1
-            if sampleCounter % snapshotEverySamples == 0 {
-                publishSnapshot(now: timestamp)
+            // Closed gate counts as a probability reset for re-arming after refractory.
+            if awaitingProbabilityReset, timestamp - lastFireTime >= refractorySeconds {
+                awaitingProbabilityReset = false
+                recordEvent("re-armed (gate closed)")
             }
+            updateCooldownFlags(now: timestamp)
+            publishThrottledSnapshot(now: timestamp)
             return
         }
 
         let window = buffer.snapshotLast(windowSamples)
         let prob = predict(window: window)
         lastProbability = prob
-        let hit = prob > tapProbabilityThreshold
 
+        if awaitingProbabilityReset {
+            consecutiveHits = 0
+            if timestamp - lastFireTime >= refractorySeconds,
+               prob < tapProbabilityResetThreshold {
+                awaitingProbabilityReset = false
+                recordEvent(String(format: "re-armed p=%.2f", prob))
+            }
+            updateCooldownFlags(now: timestamp)
+            publishThrottledSnapshot(now: timestamp, force: true)
+            return
+        }
+
+        let hit = prob > tapProbabilityThreshold
         if hit {
             consecutiveHits += 1
             recordEvent(String(format: "hit p=%.2f ×%d", prob, consecutiveHits))
@@ -120,19 +135,31 @@ final class DoubleTapCNNDetector {
             consecutiveHits = 0
         }
 
-        if consecutiveHits >= minConsecutivePositiveHops,
-           timestamp - lastFireTime >= refractorySeconds {
+        if consecutiveHits >= minConsecutivePositiveHops {
             lastFireTime = timestamp
             consecutiveHits = 0
+            awaitingProbabilityReset = true
             doubleTapCount += 1
-            inCooldown = true
+            updateCooldownFlags(now: timestamp)
             recordEvent("DOUBLE TAP #\(doubleTapCount) p=\(String(format: "%.2f", prob))")
             onDoubleTap?(timestamp)
         }
 
         sampleCounter += 1
-        if sampleCounter % snapshotEverySamples == 0 || hit {
+        if sampleCounter % snapshotEverySamples == 0 || hit || awaitingProbabilityReset {
             publishSnapshot(now: timestamp)
+        }
+    }
+
+    private func updateCooldownFlags(now: TimeInterval) {
+        let inRefractory = now - lastFireTime < refractorySeconds
+        inCooldown = inRefractory || awaitingProbabilityReset
+    }
+
+    private func publishThrottledSnapshot(now: TimeInterval, force: Bool = false) {
+        sampleCounter += 1
+        if force || sampleCounter % snapshotEverySamples == 0 {
+            publishSnapshot(now: now)
         }
     }
 
@@ -200,6 +227,15 @@ final class DoubleTapCNNDetector {
     }
 
     private func publishSnapshot(now: TimeInterval) {
+        let stateLabel: String
+        if awaitingProbabilityReset {
+            stateLabel = "disarmed"
+        } else if consecutiveHits > 0 {
+            stateLabel = "hit×\(consecutiveHits)"
+        } else {
+            stateLabel = "idle"
+        }
+
         let snapshot = DoubleTapDebugSnapshot(
             detectorKind: .cnn,
             accZ: lastAccZ,
@@ -210,11 +246,11 @@ final class DoubleTapCNNDetector {
             gateRawOpen: lastGateRawOpen,
             gateArmed: lastGateRawOpen,
             gateStreak: lastGateRawOpen ? 1 : 0,
-            tapStateLabel: consecutiveHits > 0 ? "hit×\(consecutiveHits)" : "idle",
+            tapStateLabel: stateLabel,
             lastProminenceG: nil,
             lastRejectedProminenceG: nil,
             pendingMinimum: false,
-            inCooldown: inCooldown || (now > 0 && now - lastFireTime < refractorySeconds),
+            inCooldown: inCooldown,
             singleTapCount: consecutiveHits,
             doubleTapCount: doubleTapCount,
             lastEvent: lastEvent,
