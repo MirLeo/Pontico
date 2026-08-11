@@ -135,6 +135,10 @@ struct ScoreboardView: View {
                     .minimumScaleFactor(0.65)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
+                    // Trailing-only padding on the away caption (never the score digit above it)
+                    // nudges it clear of the settings button pinned at the bottom-trailing corner,
+                    // which otherwise clips "N games · N–N sets" on wider watch screens (Ultra).
+                    .padding(.trailing, isHome ? 0 : 40)
             }
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
