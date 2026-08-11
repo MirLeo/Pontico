@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Walks through disabling watchOS's "Return to App" for Workout (Settings → General → Return to
-/// Clock → Workout), so an active workout session stops stealing the screen back from MatchPoint on
+/// Clock → Workout), so an active workout session stops stealing the screen back from CourtSwipe on
 /// wrist-raise. This is a system setting we can't toggle programmatically — screens are recreated as
 /// lightweight vector mockups (rather than embedding photo screenshots) so text stays crisp at watch size.
 struct WorkoutInterruptionTipView: View {
@@ -100,7 +100,7 @@ private struct WorkoutToggleStepView: View {
                 .padding(.vertical, 7)
                 .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
 
-                Text("Turn this off so MatchPoint stays on screen")
+                Text("Turn this off so CourtSwipe stays on screen")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.85))
                     .multilineTextAlignment(.center)
