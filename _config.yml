@@ -1,0 +1,10 @@
+theme: jekyll-theme-cayman
+title: CourtSwipe
+description: Privacy Policy & Support for the CourtSwipe Apple Watch app
+
+exclude:
+  - MatchPoint/
+  - MatchPoint.xcodeproj/
+  - AppStoreListing.md
+  - Gemfile
+  - Gemfile.lock
