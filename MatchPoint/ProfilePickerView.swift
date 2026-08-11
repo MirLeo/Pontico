@@ -63,6 +63,17 @@ struct ProfilePickerView: View {
             } header: {
                 Text("Tennis")
             }
+
+            Section {
+                Button("Replay Tutorial") {
+                    model.requestOnboardingReplay()
+                    dismiss()
+                }
+                Button("Reduce Interruptions") {
+                    model.requestWorkoutTipReplay()
+                    dismiss()
+                }
+            }
         }
         .navigationTitle("Mode")
         .toolbar {

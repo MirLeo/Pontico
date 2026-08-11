@@ -9,6 +9,12 @@ final class ScoreModel: ObservableObject {
     /// Live double-tap diagnostics overlay + console logging (see Mode → Input).
     @Published private(set) var debugDoubleTapMonitoring = false
 
+    @Published private(set) var hasSeenOnboarding = false
+    @Published var onboardingReplayRequested = false
+
+    @Published private(set) var hasSeenWorkoutTip = false
+    @Published var workoutTipReplayRequested = false
+
     @Published private(set) var homeScore: Int = 0
     @Published private(set) var awayScore: Int = 0
 
@@ -27,6 +33,8 @@ final class ScoreModel: ObservableObject {
         static let profile = "MatchPoint.profile"
         static let inputMethod = "MatchPoint.inputMethod"
         static let debugDoubleTapMonitoring = "MatchPoint.debugDoubleTapMonitoring"
+        static let hasSeenOnboarding = "MatchPoint.hasSeenOnboarding"
+        static let hasSeenWorkoutTip = "MatchPoint.hasSeenWorkoutTip"
         static let generalHome = "MatchPoint.general.home"
         static let generalAway = "MatchPoint.general.away"
         static let generalHistory = "MatchPoint.general.history"
@@ -69,6 +77,26 @@ final class ScoreModel: ObservableObject {
         guard enabled != debugDoubleTapMonitoring else { return }
         debugDoubleTapMonitoring = enabled
         defaults.set(enabled, forKey: Keys.debugDoubleTapMonitoring)
+    }
+
+    func completeOnboarding() {
+        guard !hasSeenOnboarding else { return }
+        hasSeenOnboarding = true
+        defaults.set(true, forKey: Keys.hasSeenOnboarding)
+    }
+
+    func requestOnboardingReplay() {
+        onboardingReplayRequested = true
+    }
+
+    func completeWorkoutTip() {
+        guard !hasSeenWorkoutTip else { return }
+        hasSeenWorkoutTip = true
+        defaults.set(true, forKey: Keys.hasSeenWorkoutTip)
+    }
+
+    func requestWorkoutTipReplay() {
+        workoutTipReplayRequested = true
     }
 
     func pointHome() {
@@ -287,6 +315,8 @@ final class ScoreModel: ObservableObject {
         }
 
         debugDoubleTapMonitoring = defaults.bool(forKey: Keys.debugDoubleTapMonitoring)
+        hasSeenOnboarding = defaults.bool(forKey: Keys.hasSeenOnboarding)
+        hasSeenWorkoutTip = defaults.bool(forKey: Keys.hasSeenWorkoutTip)
     }
 
     private func migrateLegacyIfNeeded() {
