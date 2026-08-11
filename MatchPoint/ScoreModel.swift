@@ -13,9 +13,13 @@ final class ScoreModel: ObservableObject {
     @Published private(set) var awayScore: Int = 0
 
     @Published private(set) var tennis = TennisMatchState()
+    @Published private(set) var padel = TennisMatchState()
+    @Published private(set) var pickleball = PickleballMatchState()
 
     private var generalHistory: [(home: Int, away: Int)] = []
     private var tennisHistory: [TennisMatchState] = []
+    private var padelHistory: [TennisMatchState] = []
+    private var pickleballHistory: [PickleballMatchState] = []
 
     private let defaults = UserDefaults.standard
 
@@ -28,6 +32,10 @@ final class ScoreModel: ObservableObject {
         static let generalHistory = "MatchPoint.general.history"
         static let tennisState = "MatchPoint.tennis.state"
         static let tennisHistory = "MatchPoint.tennis.history"
+        static let padelState = "MatchPoint.padel.state"
+        static let padelHistory = "MatchPoint.padel.history"
+        static let pickleballState = "MatchPoint.pickleball.state"
+        static let pickleballHistory = "MatchPoint.pickleball.history"
         static let legacyHome = "MatchPoint.score.home"
         static let legacyAway = "MatchPoint.score.away"
         static let legacyHistory = "MatchPoint.score.history"
@@ -41,6 +49,8 @@ final class ScoreModel: ObservableObject {
         switch profile {
         case .general: return !generalHistory.isEmpty
         case .tennis: return !tennisHistory.isEmpty
+        case .padel: return !padelHistory.isEmpty
+        case .pickleball: return !pickleballHistory.isEmpty
         }
     }
 
@@ -74,6 +84,20 @@ final class ScoreModel: ObservableObject {
             next.addPoint(isHome: true)
             tennis = next
             saveTennis()
+        case .padel:
+            guard !padel.matchComplete else { return }
+            pushPadelHistory()
+            var next = padel
+            next.addPoint(isHome: true)
+            padel = next
+            savePadel()
+        case .pickleball:
+            guard !pickleball.matchComplete else { return }
+            pushPickleballHistory()
+            var next = pickleball
+            next.addPoint(isHome: true)
+            pickleball = next
+            savePickleball()
         }
     }
 
@@ -90,6 +114,20 @@ final class ScoreModel: ObservableObject {
             next.addPoint(isHome: false)
             tennis = next
             saveTennis()
+        case .padel:
+            guard !padel.matchComplete else { return }
+            pushPadelHistory()
+            var next = padel
+            next.addPoint(isHome: false)
+            padel = next
+            savePadel()
+        case .pickleball:
+            guard !pickleball.matchComplete else { return }
+            pushPickleballHistory()
+            var next = pickleball
+            next.addPoint(isHome: false)
+            pickleball = next
+            savePickleball()
         }
     }
 
@@ -104,6 +142,14 @@ final class ScoreModel: ObservableObject {
             guard let last = tennisHistory.popLast() else { return }
             tennis = last
             saveTennis()
+        case .padel:
+            guard let last = padelHistory.popLast() else { return }
+            padel = last
+            savePadel()
+        case .pickleball:
+            guard let last = pickleballHistory.popLast() else { return }
+            pickleball = last
+            savePickleball()
         }
     }
 
@@ -118,6 +164,14 @@ final class ScoreModel: ObservableObject {
             tennis = TennisMatchState()
             tennisHistory.removeAll()
             saveTennis()
+        case .padel:
+            padel = TennisMatchState()
+            padelHistory.removeAll()
+            savePadel()
+        case .pickleball:
+            pickleball = PickleballMatchState()
+            pickleballHistory.removeAll()
+            savePickleball()
         }
     }
 
@@ -132,6 +186,20 @@ final class ScoreModel: ObservableObject {
         tennisHistory.append(tennis)
         if tennisHistory.count > 80 {
             tennisHistory.removeFirst(tennisHistory.count - 80)
+        }
+    }
+
+    private func pushPadelHistory() {
+        padelHistory.append(padel)
+        if padelHistory.count > 80 {
+            padelHistory.removeFirst(padelHistory.count - 80)
+        }
+    }
+
+    private func pushPickleballHistory() {
+        pickleballHistory.append(pickleball)
+        if pickleballHistory.count > 80 {
+            pickleballHistory.removeFirst(pickleballHistory.count - 80)
         }
     }
 
@@ -150,6 +218,22 @@ final class ScoreModel: ObservableObject {
         }
         let histData = try? JSONEncoder().encode(tennisHistory)
         defaults.set(histData, forKey: Keys.tennisHistory)
+    }
+
+    private func savePadel() {
+        if let data = try? JSONEncoder().encode(padel) {
+            defaults.set(data, forKey: Keys.padelState)
+        }
+        let histData = try? JSONEncoder().encode(padelHistory)
+        defaults.set(histData, forKey: Keys.padelHistory)
+    }
+
+    private func savePickleball() {
+        if let data = try? JSONEncoder().encode(pickleball) {
+            defaults.set(data, forKey: Keys.pickleballState)
+        }
+        let histData = try? JSONEncoder().encode(pickleballHistory)
+        defaults.set(histData, forKey: Keys.pickleballHistory)
     }
 
     private func load() {
@@ -177,6 +261,24 @@ final class ScoreModel: ObservableObject {
         if let data = defaults.data(forKey: Keys.tennisHistory),
            let decoded = try? JSONDecoder().decode([TennisMatchState].self, from: data) {
             tennisHistory = decoded
+        }
+
+        if let data = defaults.data(forKey: Keys.padelState),
+           let decoded = try? JSONDecoder().decode(TennisMatchState.self, from: data) {
+            padel = decoded
+        }
+        if let data = defaults.data(forKey: Keys.padelHistory),
+           let decoded = try? JSONDecoder().decode([TennisMatchState].self, from: data) {
+            padelHistory = decoded
+        }
+
+        if let data = defaults.data(forKey: Keys.pickleballState),
+           let decoded = try? JSONDecoder().decode(PickleballMatchState.self, from: data) {
+            pickleball = decoded
+        }
+        if let data = defaults.data(forKey: Keys.pickleballHistory),
+           let decoded = try? JSONDecoder().decode([PickleballMatchState].self, from: data) {
+            pickleballHistory = decoded
         }
 
         if let raw = defaults.string(forKey: Keys.inputMethod),

@@ -1,6 +1,17 @@
 import SwiftUI
 import WatchKit
 
+/// Shared shape for game/set-style match states (Tennis, Padel, Pickleball) so the scoreboard can
+/// render any of them with one generic view.
+protocol MatchScoreState {
+    var matchComplete: Bool { get }
+    func primaryLabel(isHome: Bool) -> String
+    func detailLine(isHome: Bool) -> String
+}
+
+extension TennisMatchState: MatchScoreState {}
+extension PickleballMatchState: MatchScoreState {}
+
 struct ScoreboardView: View {
     @ObservedObject var model: ScoreModel
     @EnvironmentObject private var doubleTapMotion: DoubleTapMotionService
@@ -23,8 +34,14 @@ struct ScoreboardView: View {
                         generalHalf(score: model.homeScore, height: half, scoreSize: scoreSize, isHome: true)
                         generalHalf(score: model.awayScore, height: geo.size.height - half, scoreSize: scoreSize, isHome: false)
                     case .tennis:
-                        tennisHalf(state: model.tennis, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
-                        tennisHalf(state: model.tennis, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
+                        matchHalf(state: model.tennis, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
+                        matchHalf(state: model.tennis, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
+                    case .padel:
+                        matchHalf(state: model.padel, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
+                        matchHalf(state: model.padel, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
+                    case .pickleball:
+                        matchHalf(state: model.pickleball, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
+                        matchHalf(state: model.pickleball, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
                     }
                 }
                 .opacity(isLuminanceReduced ? 0.92 : 1.0)
@@ -75,7 +92,7 @@ struct ScoreboardView: View {
     private var resetTitle: String {
         switch model.profile {
         case .general: return "Reset scores?"
-        case .tennis: return "Reset match?"
+        case .tennis, .padel, .pickleball: return "Reset match?"
         }
     }
 
@@ -83,8 +100,10 @@ struct ScoreboardView: View {
         switch model.profile {
         case .general:
             return "This clears both sides and cannot be undone."
-        case .tennis:
+        case .tennis, .padel:
             return "This clears games, sets, and the current point score."
+        case .pickleball:
+            return "This clears games and the current point score."
         }
     }
 
@@ -101,7 +120,7 @@ struct ScoreboardView: View {
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
     }
 
-    private func tennisHalf(state: TennisMatchState, height: CGFloat, scoreSize: CGFloat, subSize: CGFloat, isHome: Bool) -> some View {
+    private func matchHalf<State: MatchScoreState>(state: State, height: CGFloat, scoreSize: CGFloat, subSize: CGFloat, isHome: Bool) -> some View {
         ZStack {
             isHome ? ScoreboardPalette.homeBackground : ScoreboardPalette.awayBackground
             VStack(spacing: 3) {
@@ -119,12 +138,12 @@ struct ScoreboardView: View {
             }
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(accessibilityTennis(state: state, isHome: isHome))
+            .accessibilityLabel(accessibilityLabel(state: state, isHome: isHome))
         }
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
     }
 
-    private func accessibilityTennis(state: TennisMatchState, isHome: Bool) -> String {
+    private func accessibilityLabel<State: MatchScoreState>(state: State, isHome: Bool) -> String {
         "\(state.primaryLabel(isHome: isHome)), \(state.detailLine(isHome: isHome))"
     }
 
@@ -136,13 +155,13 @@ struct ScoreboardView: View {
                 if abs(dy) >= abs(dx) {
                     if dy < -swipeThreshold {
                         guard !model.inputMethod.usesMotionDoubleTap else { return }
-                        if model.profile == .tennis, model.tennis.matchComplete { return }
+                        if !canScore { return }
                         model.pointHome()
                         playHaptic(.success)
                         return
                     }
                     if dy > swipeThreshold {
-                        if model.profile == .tennis, model.tennis.matchComplete { return }
+                        if !canScore { return }
                         model.pointAway()
                         playHaptic(.stop)
                         return
@@ -156,6 +175,15 @@ struct ScoreboardView: View {
                     }
                 }
             }
+    }
+
+    private var canScore: Bool {
+        switch model.profile {
+        case .general: return true
+        case .tennis: return !model.tennis.matchComplete
+        case .padel: return !model.padel.matchComplete
+        case .pickleball: return !model.pickleball.matchComplete
+        }
     }
 
     private var longPressGesture: some Gesture {

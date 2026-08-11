@@ -3,6 +3,8 @@ import Foundation
 enum ScoreProfile: String, CaseIterable, Codable, Identifiable {
     case general
     case tennis
+    case padel
+    case pickleball
 
     var id: String { rawValue }
 
@@ -10,6 +12,17 @@ enum ScoreProfile: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .general: return "General"
         case .tennis: return "Tennis"
+        case .padel: return "Padel"
+        case .pickleball: return "Pickleball"
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .general: return "sportscourt"
+        case .tennis: return "figure.tennis"
+        case .padel: return "figure.padel"
+        case .pickleball: return "figure.pickleball"
         }
     }
 }

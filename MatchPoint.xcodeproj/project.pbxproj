@@ -13,6 +13,7 @@
 		B00100000000000000000005 /* ScoreProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000005 /* ScoreProfile.swift */; };
 		B00100000000000000000006 /* TennisMatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000006 /* TennisMatchState.swift */; };
 		B00100000000000000000007 /* ProfilePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000007 /* ProfilePickerView.swift */; };
+		B00100000000000000000008 /* PickleballMatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000008 /* PickleballMatchState.swift */; };
 		B0010000000000000000000C /* DoubleTapDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000C /* DoubleTapDetector.swift */; };
 		B0010000000000000000000D /* DoubleTapMotionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000D /* DoubleTapMotionService.swift */; };
 		B0010000000000000000000E /* ScoreInputMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000E /* ScoreInputMethod.swift */; };
@@ -44,6 +45,7 @@
 		F00100000000000000000013 /* MotionRingBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionRingBuffer.swift; sourceTree = "<group>"; };
 		F00100000000000000000014 /* DoubleTapCNNDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapCNNDetector.swift; sourceTree = "<group>"; };
 		F00100000000000000000015 /* TapCNN.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = TapCNN.mlpackage; sourceTree = "<group>"; };
+		F00100000000000000000008 /* PickleballMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickleballMatchState.swift; sourceTree = "<group>"; };
 		F00100000000000000000009 /* MatchPoint.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatchPoint.entitlements; sourceTree = "<group>"; };
 		F0010000000000000000000F /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
 		F00100000000000000000016 /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
@@ -80,6 +82,7 @@
 				F00100000000000000000005 /* ScoreProfile.swift */,
 				F00100000000000000000006 /* TennisMatchState.swift */,
 				F00100000000000000000007 /* ProfilePickerView.swift */,
+				F00100000000000000000008 /* PickleballMatchState.swift */,
 				F0010000000000000000000C /* DoubleTapDetector.swift */,
 				F0010000000000000000000D /* DoubleTapMotionService.swift */,
 				F0010000000000000000000E /* ScoreInputMethod.swift */,
@@ -178,6 +181,7 @@
 				B00100000000000000000005 /* ScoreProfile.swift in Sources */,
 				B00100000000000000000006 /* TennisMatchState.swift in Sources */,
 				B00100000000000000000007 /* ProfilePickerView.swift in Sources */,
+				B00100000000000000000008 /* PickleballMatchState.swift in Sources */,
 				B0010000000000000000000C /* DoubleTapDetector.swift in Sources */,
 				B0010000000000000000000D /* DoubleTapMotionService.swift in Sources */,
 				B0010000000000000000000E /* ScoreInputMethod.swift in Sources */,
