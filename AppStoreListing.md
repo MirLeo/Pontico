@@ -74,18 +74,18 @@ Once the repo is on GitHub, point App Store Connect at one of:
 
 **Fastest (works the moment the repo is public), no setup:**
 ```
-https://github.com/<you>/MatchPoint/blob/main/SUPPORT.md
-https://github.com/<you>/MatchPoint/blob/main/PRIVACY.md
+https://github.com/MirLeo/courtswipe/blob/main/SUPPORT.md
+https://github.com/MirLeo/courtswipe/blob/main/PRIVACY.md
 ```
 
 **Cleaner presentation, one extra step (GitHub Pages):**
-1. Push to GitHub, then go to the repo's **Settings → Pages**.
+1. Go to the repo's **Settings → Pages**.
 2. Under "Build and deployment", set **Source: Deploy from a branch**, branch **main**, folder **/ (root)**.
 3. Save — GitHub builds a Jekyll site from your Markdown files automatically (a couple minutes the first time).
 4. Your pages land at:
    ```
-   https://<you>.github.io/MatchPoint/SUPPORT.html
-   https://<you>.github.io/MatchPoint/PRIVACY.html
+   https://mirleo.github.io/courtswipe/SUPPORT.html
+   https://mirleo.github.io/courtswipe/PRIVACY.html
    ```
 
 Both files now use `courtswipeapp@gmail.com` and a real "last updated" date — no placeholders left.
@@ -109,6 +109,6 @@ lowest tier (4+) once you complete the standard questionnaire in App Store Conne
 ---
 
 Notes:
-- Replace `[email protected]` / `[DATE]` with real values before publishing either page.
+- `SUPPORT.md`/`PRIVACY.md` already use the real contact email and date — no placeholders left.
 - Support URL and Privacy Policy URL must be live, publicly reachable pages — App Store
   Connect will reject the listing at submission if either 404s.
