@@ -1,17 +1,21 @@
-# MatchPoint
+# MatchPoint (App Store name: "CourtSwipe: Score Keeper")
 
 Standalone Apple Watch scorekeeper: **blue** = home (top), **red** = away (bottom). Large white scores tuned for wrist visibility.
 
-## Profiles (modes)
+> The Xcode project, scheme, and bundle ID keep the internal name `MatchPoint` — only the user-visible Watch app name (`CFBundleDisplayName`) and App Store listing use the public brand **CourtSwipe: Score Keeper**, chosen to avoid collision with several existing "MatchPoint" score-keeping apps and to match how people actually search (sport name + "score keeper"/"scoreboard").
 
-Open **Mode** from the **slider** button in the **bottom-right** corner of the scoreboard (over the away / lower half). Swipe **left** on the scoreboard is only for **undo**, not for changing screens.
+## Sports (profiles)
+
+Open **Settings** from the **slider** button in the **bottom-right** corner of the scoreboard.
 
 | Profile | Behavior |
 |--------|----------|
-| **General** | Simple running totals (same as before). |
-| **Tennis** | Point-by-point tennis: 0/15/30/40, deuce and advantage, games per set, **tiebreak at 6–6**, **best of three sets** (first to two sets). Same gestures; long-press reset clears the whole match. |
+| **General** | Simple running totals. |
+| **Tennis** | Point-by-point: 0/15/30/40, deuce/advantage, games per set, tiebreak at 6–6, best of three sets. |
+| **Padel** | Same scoring as Tennis. |
+| **Pickleball** | Rally scoring to 11 (win by 2), best of three games. |
 
-Each profile keeps its **own** score state and undo history. Your selected profile is remembered after relaunch.
+Each profile keeps its **own** score state and undo history, and is remembered after relaunch.
 
 ## Gestures
 
@@ -22,7 +26,9 @@ Each profile keeps its **own** score state and undo history. Your selected profi
 | Swipe **left** | Undo last score change |
 | **Long press** | Reset (confirmation alert) |
 
-## Features (phase 1)
+A short onboarding tutorial walks through these gestures on first launch, and can be replayed anytime from Settings.
+
+## Features
 
 - Haptic feedback on score, undo, and reset
 - Scores + undo history persisted across app relaunch (`UserDefaults`)
@@ -46,3 +52,7 @@ Add your Watch app icons in **Assets.xcassets → AppIcon** (1024×1024 marketin
 ## Does this need an iPhone app?
 
 **No.** This is a standalone watchOS app (`WKWatchOnly` is set in the generated Info.plist). An iPhone companion is optional if you later want sync, remote control, or richer settings.
+
+## Developer-only features
+
+Motion-based double-tap scoring (heuristic + Core ML) exists in the codebase but is hidden from the shipping UI for the swipe-only v1. To reveal it on-device: open Settings and tap the "CourtSwipe" footer text 5 times to toggle developer mode, which reveals the input-method picker and double-tap debug overlay.

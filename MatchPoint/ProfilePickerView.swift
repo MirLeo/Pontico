@@ -59,7 +59,7 @@ struct ProfilePickerView: View {
             }
 
             Section {
-                Text("MatchPoint")
+                Text("CourtSwipe")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)

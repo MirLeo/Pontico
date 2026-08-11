@@ -329,7 +329,8 @@
 				DEVELOPMENT_TEAM = ZZ7J76J974;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MatchPoint;
+				INFOPLIST_KEY_CFBundleDisplayName = CourtSwipe;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMotionUsageDescription = "MatchPoint reads motion data to detect double hand tap gestures when that scoring input is enabled.";
 				INFOPLIST_KEY_UISupportsAlwaysOnDisplay = YES;
 				INFOPLIST_KEY_WKWatchOnly = YES;
@@ -359,7 +360,8 @@
 				DEVELOPMENT_TEAM = ZZ7J76J974;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MatchPoint;
+				INFOPLIST_KEY_CFBundleDisplayName = CourtSwipe;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMotionUsageDescription = "MatchPoint reads motion data to detect double hand tap gestures when that scoring input is enabled.";
 				INFOPLIST_KEY_UISupportsAlwaysOnDisplay = YES;
 				INFOPLIST_KEY_WKWatchOnly = YES;
