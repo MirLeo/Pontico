@@ -21,7 +21,7 @@ enum ScoreProfile: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .general: return "sportscourt"
         case .tennis: return "figure.tennis"
-        case .padel: return "figure.padel"
+        case .padel: return "figure.racquetball"
         case .pickleball: return "figure.pickleball"
         }
     }
