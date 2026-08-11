@@ -78,14 +78,16 @@ https://github.com/MirLeo/courtswipe/blob/main/SUPPORT.md
 https://github.com/MirLeo/courtswipe/blob/main/PRIVACY.md
 ```
 
-**Cleaner presentation, one extra step (GitHub Pages):**
+**Cleaner presentation (GitHub Pages) — already set up in this repo:**
+`PRIVACY.md`/`SUPPORT.md` have Jekyll front matter with clean permalinks, and `_config.yml`
+sets the Cayman theme and excludes the Xcode project from the build. Just flip the switch:
 1. Go to the repo's **Settings → Pages**.
 2. Under "Build and deployment", set **Source: Deploy from a branch**, branch **main**, folder **/ (root)**.
-3. Save — GitHub builds a Jekyll site from your Markdown files automatically (a couple minutes the first time).
+3. Save — GitHub builds the Jekyll site automatically (a couple minutes the first time).
 4. Your pages land at:
    ```
-   https://mirleo.github.io/courtswipe/SUPPORT.html
-   https://mirleo.github.io/courtswipe/PRIVACY.html
+   https://mirleo.github.io/courtswipe/support/
+   https://mirleo.github.io/courtswipe/privacy/
    ```
 
 Both files now use `courtswipeapp@gmail.com` and a real "last updated" date — no placeholders left.
