@@ -4,9 +4,6 @@ import Foundation
 final class ScoreModel: ObservableObject {
     @Published private(set) var profile: ScoreProfile = .general
 
-    /// Optional HealthKit workout session (see `WorkoutSessionManager`) for workout-style background behavior during play.
-    @Published private(set) var keepWatchActiveWithWorkoutSession = false
-
     @Published private(set) var inputMethod: ScoreInputMethod = .swipe
 
     /// Live double-tap diagnostics overlay + console logging (see Mode → Input).
@@ -24,7 +21,6 @@ final class ScoreModel: ObservableObject {
 
     private enum Keys {
         static let profile = "MatchPoint.profile"
-        static let keepWorkoutSession = "MatchPoint.keepWorkoutSession"
         static let inputMethod = "MatchPoint.inputMethod"
         static let debugDoubleTapMonitoring = "MatchPoint.debugDoubleTapMonitoring"
         static let generalHome = "MatchPoint.general.home"
@@ -51,12 +47,6 @@ final class ScoreModel: ObservableObject {
     func setProfile(_ newProfile: ScoreProfile) {
         profile = newProfile
         defaults.set(newProfile.rawValue, forKey: Keys.profile)
-    }
-
-    func setKeepWatchActiveWithWorkoutSession(_ enabled: Bool) {
-        guard enabled != keepWatchActiveWithWorkoutSession else { return }
-        keepWatchActiveWithWorkoutSession = enabled
-        defaults.set(enabled, forKey: Keys.keepWorkoutSession)
     }
 
     func setInputMethod(_ method: ScoreInputMethod) {
@@ -188,8 +178,6 @@ final class ScoreModel: ObservableObject {
            let decoded = try? JSONDecoder().decode([TennisMatchState].self, from: data) {
             tennisHistory = decoded
         }
-
-        keepWatchActiveWithWorkoutSession = defaults.bool(forKey: Keys.keepWorkoutSession)
 
         if let raw = defaults.string(forKey: Keys.inputMethod),
            let method = ScoreInputMethod(rawValue: raw) {
