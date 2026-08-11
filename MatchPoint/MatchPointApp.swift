@@ -40,6 +40,9 @@ private struct RootView: View {
         .onChange(of: scoreModel.debugDoubleTapMonitoring) { _, _ in
             syncDoubleTapMotion()
         }
+        .onChange(of: scoreModel.developerModeUnlocked) { _, _ in
+            syncDoubleTapMotion()
+        }
         .onChange(of: scoreModel.onboardingReplayRequested) { _, requested in
             if requested { showOnboarding = true }
         }
@@ -67,7 +70,7 @@ private struct RootView: View {
 
     private func wireDoubleTapScoring() {
         doubleTapMotion.onDoubleTap = { [scoreModel] in
-            guard scoreModel.inputMethod.usesMotionDoubleTap else { return }
+            guard scoreModel.effectiveInputMethod.usesMotionDoubleTap else { return }
             if scoreModel.profile == .tennis, scoreModel.tennis.matchComplete { return }
             scoreModel.pointHome()
             WKInterfaceDevice.current().play(.success)
@@ -75,9 +78,9 @@ private struct RootView: View {
     }
 
     private func syncDoubleTapMotion() {
-        let needsMotion = scoreModel.inputMethod.usesMotionDoubleTap || scoreModel.debugDoubleTapMonitoring
-        let kind = scoreModel.inputMethod.motionDetectorKind ?? .heuristic
-        doubleTapMotion.consoleLoggingEnabled = scoreModel.debugDoubleTapMonitoring
+        let needsMotion = scoreModel.effectiveInputMethod.usesMotionDoubleTap || scoreModel.effectiveDebugDoubleTapMonitoring
+        let kind = scoreModel.effectiveInputMethod.motionDetectorKind ?? .heuristic
+        doubleTapMotion.consoleLoggingEnabled = scoreModel.effectiveDebugDoubleTapMonitoring
         doubleTapMotion.setActive(needsMotion, detectorKind: kind)
     }
 }

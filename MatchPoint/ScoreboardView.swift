@@ -53,7 +53,7 @@ struct ScoreboardView: View {
             }
             .frame(width: geo.size.width, height: geo.size.height)
             .overlay(alignment: .topLeading) {
-                if model.debugDoubleTapMonitoring {
+                if model.effectiveDebugDoubleTapMonitoring {
                     DoubleTapDebugOverlay(snapshot: doubleTapMotion.debugSnapshot)
                         .padding(.leading, 6)
                         .padding(.top, 6)
@@ -154,7 +154,7 @@ struct ScoreboardView: View {
                 let dy = value.translation.height
                 if abs(dy) >= abs(dx) {
                     if dy < -swipeThreshold {
-                        guard !model.inputMethod.usesMotionDoubleTap else { return }
+                        guard !model.effectiveInputMethod.usesMotionDoubleTap else { return }
                         if !canScore { return }
                         model.pointHome()
                         playHaptic(.success)
