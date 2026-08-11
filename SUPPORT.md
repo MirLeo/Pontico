@@ -1,3 +1,8 @@
+---
+title: Support
+permalink: /support/
+---
+
 # CourtSwipe: Score Keeper — Support
 
 Need help or found a bug? Email [courtswipeapp@gmail.com](mailto:courtswipeapp@gmail.com) and we'll get back to you.

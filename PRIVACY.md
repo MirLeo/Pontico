@@ -1,3 +1,8 @@
+---
+title: Privacy Policy
+permalink: /privacy/
+---
+
 # CourtSwipe: Score Keeper — Privacy Policy
 
 _Last updated: August 11, 2026_
