@@ -16,17 +16,6 @@
 		B00100000000000000000008 /* PickleballMatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000008 /* PickleballMatchState.swift */; };
 		B00100000000000000000018 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000018 /* OnboardingView.swift */; };
 		B00100000000000000000019 /* WorkoutInterruptionTipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000019 /* WorkoutInterruptionTipView.swift */; };
-		B0010000000000000000000C /* DoubleTapDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000C /* DoubleTapDetector.swift */; };
-		B0010000000000000000000D /* DoubleTapMotionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000D /* DoubleTapMotionService.swift */; };
-		B0010000000000000000000E /* ScoreInputMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000E /* ScoreInputMethod.swift */; };
-		B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */; };
-		B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000011 /* DoubleTapDebugOverlay.swift */; };
-		B00100000000000000000012 /* OrientationGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000012 /* OrientationGate.swift */; };
-		B00100000000000000000013 /* MotionRingBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000013 /* MotionRingBuffer.swift */; };
-		B00100000000000000000014 /* DoubleTapCNNDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000014 /* DoubleTapCNNDetector.swift */; };
-		B00100000000000000000015 /* TapCNN.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000015 /* TapCNN.mlpackage */; };
-		B0010000000000000000000F /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000F /* CoreMotion.framework */; };
-		B00100000000000000000016 /* CoreML.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F00100000000000000000016 /* CoreML.framework */; };
 		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -38,21 +27,10 @@
 		F00100000000000000000005 /* ScoreProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreProfile.swift; sourceTree = "<group>"; };
 		F00100000000000000000006 /* TennisMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TennisMatchState.swift; sourceTree = "<group>"; };
 		F00100000000000000000007 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePickerView.swift; sourceTree = "<group>"; };
-		F0010000000000000000000C /* DoubleTapDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDetector.swift; sourceTree = "<group>"; };
-		F0010000000000000000000D /* DoubleTapMotionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapMotionService.swift; sourceTree = "<group>"; };
-		F0010000000000000000000E /* ScoreInputMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreInputMethod.swift; sourceTree = "<group>"; };
-		F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugSnapshot.swift; sourceTree = "<group>"; };
-		F00100000000000000000011 /* DoubleTapDebugOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugOverlay.swift; sourceTree = "<group>"; };
-		F00100000000000000000012 /* OrientationGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationGate.swift; sourceTree = "<group>"; };
-		F00100000000000000000013 /* MotionRingBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionRingBuffer.swift; sourceTree = "<group>"; };
-		F00100000000000000000014 /* DoubleTapCNNDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapCNNDetector.swift; sourceTree = "<group>"; };
-		F00100000000000000000015 /* TapCNN.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = TapCNN.mlpackage; sourceTree = "<group>"; };
 		F00100000000000000000008 /* PickleballMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickleballMatchState.swift; sourceTree = "<group>"; };
 		F00100000000000000000018 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		F00100000000000000000019 /* WorkoutInterruptionTipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutInterruptionTipView.swift; sourceTree = "<group>"; };
 		F00100000000000000000009 /* MatchPoint.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatchPoint.entitlements; sourceTree = "<group>"; };
-		F0010000000000000000000F /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
-		F00100000000000000000016 /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
 		F00100000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -61,8 +39,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B0010000000000000000000F /* CoreMotion.framework in Frameworks */,
-				B00100000000000000000016 /* CoreML.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,15 +65,6 @@
 				F00100000000000000000008 /* PickleballMatchState.swift */,
 				F00100000000000000000018 /* OnboardingView.swift */,
 				F00100000000000000000019 /* WorkoutInterruptionTipView.swift */,
-				F0010000000000000000000C /* DoubleTapDetector.swift */,
-				F0010000000000000000000D /* DoubleTapMotionService.swift */,
-				F0010000000000000000000E /* ScoreInputMethod.swift */,
-				F00100000000000000000010 /* DoubleTapDebugSnapshot.swift */,
-				F00100000000000000000011 /* DoubleTapDebugOverlay.swift */,
-				F00100000000000000000012 /* OrientationGate.swift */,
-				F00100000000000000000013 /* MotionRingBuffer.swift */,
-				F00100000000000000000014 /* DoubleTapCNNDetector.swift */,
-				F00100000000000000000015 /* TapCNN.mlpackage */,
 				F00100000000000000000009 /* MatchPoint.entitlements */,
 				F00100000000000000000004 /* Assets.xcassets */,
 			);
@@ -170,7 +137,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				B00100000000000000000004 /* Assets.xcassets in Resources */,
-				B00100000000000000000015 /* TapCNN.mlpackage in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -190,14 +156,6 @@
 				B00100000000000000000008 /* PickleballMatchState.swift in Sources */,
 				B00100000000000000000018 /* OnboardingView.swift in Sources */,
 				B00100000000000000000019 /* WorkoutInterruptionTipView.swift in Sources */,
-				B0010000000000000000000C /* DoubleTapDetector.swift in Sources */,
-				B0010000000000000000000D /* DoubleTapMotionService.swift in Sources */,
-				B0010000000000000000000E /* ScoreInputMethod.swift in Sources */,
-				B00100000000000000000010 /* DoubleTapDebugSnapshot.swift in Sources */,
-				B00100000000000000000011 /* DoubleTapDebugOverlay.swift in Sources */,
-				B00100000000000000000012 /* OrientationGate.swift in Sources */,
-				B00100000000000000000013 /* MotionRingBuffer.swift in Sources */,
-				B00100000000000000000014 /* DoubleTapCNNDetector.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -331,7 +289,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = CourtSwipe;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSMotionUsageDescription = "MatchPoint reads motion data to detect double hand tap gestures when that scoring input is enabled.";
 				INFOPLIST_KEY_UISupportsAlwaysOnDisplay = YES;
 				INFOPLIST_KEY_WKWatchOnly = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -362,7 +319,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = CourtSwipe;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSMotionUsageDescription = "MatchPoint reads motion data to detect double hand tap gestures when that scoring input is enabled.";
 				INFOPLIST_KEY_UISupportsAlwaysOnDisplay = YES;
 				INFOPLIST_KEY_WKWatchOnly = YES;
 				LD_RUNPATH_SEARCH_PATHS = (

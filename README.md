@@ -52,7 +52,3 @@ Add your Watch app icons in **Assets.xcassets → AppIcon** (1024×1024 marketin
 ## Does this need an iPhone app?
 
 **No.** This is a standalone watchOS app (`WKWatchOnly` is set in the generated Info.plist). An iPhone companion is optional if you later want sync, remote control, or richer settings.
-
-## Developer-only features
-
-Motion-based double-tap scoring (heuristic + Core ML) exists in the codebase but is hidden from the shipping UI for the swipe-only v1. To reveal it on-device: open Settings and tap the "CourtSwipe" footer text 5 times to toggle developer mode, which reveals the input-method picker and double-tap debug overlay.

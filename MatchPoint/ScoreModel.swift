@@ -4,14 +4,6 @@ import Foundation
 final class ScoreModel: ObservableObject {
     @Published private(set) var profile: ScoreProfile = .general
 
-    @Published private(set) var inputMethod: ScoreInputMethod = .swipe
-
-    /// Live double-tap diagnostics overlay + console logging (see hidden developer options).
-    @Published private(set) var debugDoubleTapMonitoring = false
-
-    /// Unlocked via a hidden gesture in Settings — reveals double-tap input + debug overlay options.
-    @Published private(set) var developerModeUnlocked = false
-
     @Published private(set) var hasSeenOnboarding = false
     @Published var onboardingReplayRequested = false
 
@@ -34,9 +26,6 @@ final class ScoreModel: ObservableObject {
 
     private enum Keys {
         static let profile = "MatchPoint.profile"
-        static let inputMethod = "MatchPoint.inputMethod"
-        static let debugDoubleTapMonitoring = "MatchPoint.debugDoubleTapMonitoring"
-        static let developerModeUnlocked = "MatchPoint.developerModeUnlocked"
         static let hasSeenOnboarding = "MatchPoint.hasSeenOnboarding"
         static let hasSeenWorkoutTip = "MatchPoint.hasSeenWorkoutTip"
         static let generalHome = "MatchPoint.general.home"
@@ -69,39 +58,6 @@ final class ScoreModel: ObservableObject {
     func setProfile(_ newProfile: ScoreProfile) {
         profile = newProfile
         defaults.set(newProfile.rawValue, forKey: Keys.profile)
-    }
-
-    func setInputMethod(_ method: ScoreInputMethod) {
-        guard method != inputMethod else { return }
-        inputMethod = method
-        defaults.set(method.rawValue, forKey: Keys.inputMethod)
-    }
-
-    func setDebugDoubleTapMonitoring(_ enabled: Bool) {
-        guard enabled != debugDoubleTapMonitoring else { return }
-        debugDoubleTapMonitoring = enabled
-        defaults.set(enabled, forKey: Keys.debugDoubleTapMonitoring)
-    }
-
-    /// Only honor the (hidden) double-tap input method while developer mode is actually unlocked —
-    /// guards against a stale `inputMethod`/`debugDoubleTapMonitoring` value left over from testing
-    /// silently disabling swipe-up (double-tap and swipe-up both score "home", so they're mutually exclusive).
-    var effectiveInputMethod: ScoreInputMethod {
-        developerModeUnlocked ? inputMethod : .swipe
-    }
-
-    var effectiveDebugDoubleTapMonitoring: Bool {
-        developerModeUnlocked && debugDoubleTapMonitoring
-    }
-
-    func setDeveloperModeUnlocked(_ enabled: Bool) {
-        guard enabled != developerModeUnlocked else { return }
-        developerModeUnlocked = enabled
-        defaults.set(enabled, forKey: Keys.developerModeUnlocked)
-        if !enabled {
-            setInputMethod(.swipe)
-            setDebugDoubleTapMonitoring(false)
-        }
     }
 
     func completeOnboarding() {
@@ -334,13 +290,6 @@ final class ScoreModel: ObservableObject {
             pickleballHistory = decoded
         }
 
-        if let raw = defaults.string(forKey: Keys.inputMethod),
-           let method = ScoreInputMethod(rawValue: raw) {
-            inputMethod = method
-        }
-
-        debugDoubleTapMonitoring = defaults.bool(forKey: Keys.debugDoubleTapMonitoring)
-        developerModeUnlocked = defaults.bool(forKey: Keys.developerModeUnlocked)
         hasSeenOnboarding = defaults.bool(forKey: Keys.hasSeenOnboarding)
         hasSeenWorkoutTip = defaults.bool(forKey: Keys.hasSeenWorkoutTip)
     }
