@@ -2,6 +2,10 @@
 
 Standalone Apple Watch scorekeeper: **blue** = home (top), **red** = away (bottom). Large white scores tuned for wrist visibility.
 
+<p align="center">
+  <img src="docs/demo.gif" alt="CourtSwipe demo: swiping to score, undo, and long-press to reset" width="320">
+</p>
+
 > The Xcode project, scheme, and bundle ID keep the internal name `MatchPoint` — only the user-visible Watch app name (`CFBundleDisplayName`) and App Store listing use the public brand **CourtSwipe: Score Keeper**, chosen to avoid collision with several existing "MatchPoint" score-keeping apps and to match how people actually search (sport name + "score keeper"/"scoreboard").
 
 ## Sports (profiles)
