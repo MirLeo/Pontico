@@ -98,6 +98,27 @@ Given the above, the honest answer to "Do you or your third-party partners colle
 this app?" is **No** — select **"Data Not Collected"**. This is the simplest possible privacy
 label and a genuine conversion advantage (shows as "No Data Collected" badge on the listing).
 
+## Archiving for the App Store
+
+App Store Connect has no standalone "watchOS" platform — every listing is technically an iOS
+record, and a watch-only app must ship as a minimal iOS "container" with the real watch app
+embedded inside it. This project has **two schemes**:
+
+- **`MatchPoint`** — the watch app itself. Use this for day-to-day development: build/run
+  directly to a Watch simulator or paired Watch.
+- **`CourtSwipe`** — the iOS container that embeds the built `MatchPoint.app` under `Watch/`.
+  **This is the one to Archive and upload for App Store submission.** It never runs on a real
+  iPhone (`LSApplicationLaunchProhibited` is set) — it exists purely so Xcode/App Store Connect
+  have an iOS bundle to package and distribute.
+
+The container carries the public bundle ID (`com.mirleo.MatchPoint`, registered as an App ID in
+the Developer portal); the watch app itself now carries the nested `com.mirleo.MatchPoint.watchkitapp`
+identifier, which also needs registering as its own explicit App ID before Xcode can generate a
+distribution provisioning profile for it.
+
+To archive: select the **CourtSwipe** scheme, destination **Any iOS Device**, then
+**Product → Archive**, then **Distribute App → App Store Connect → Upload** from the Organizer.
+
 ## Category
 
 - Primary: **Sports**
