@@ -17,6 +17,7 @@
 		B00100000000000000000018 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000018 /* OnboardingView.swift */; };
 		B00100000000000000000019 /* WorkoutInterruptionTipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000019 /* WorkoutInterruptionTipView.swift */; };
 		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
+		B00100000000000000000020 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000020 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +33,7 @@
 		F00100000000000000000019 /* WorkoutInterruptionTipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutInterruptionTipView.swift; sourceTree = "<group>"; };
 		F00100000000000000000009 /* MatchPoint.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatchPoint.entitlements; sourceTree = "<group>"; };
 		F00100000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00100000000000000000020 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +69,7 @@
 				F00100000000000000000019 /* WorkoutInterruptionTipView.swift */,
 				F00100000000000000000009 /* MatchPoint.entitlements */,
 				F00100000000000000000004 /* Assets.xcassets */,
+				F00100000000000000000020 /* PrivacyInfo.xcprivacy */,
 			);
 			path = MatchPoint;
 			sourceTree = "<group>";
@@ -137,6 +140,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B00100000000000000000004 /* Assets.xcassets in Resources */,
+				B00100000000000000000020 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
