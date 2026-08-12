@@ -28,6 +28,7 @@
 		B0010000000000000000000F /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0010000000000000000000F /* CoreMotion.framework */; };
 		B00100000000000000000016 /* CoreML.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F00100000000000000000016 /* CoreML.framework */; };
 		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
+		B00100000000000000000020 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000020 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -54,6 +55,7 @@
 		F0010000000000000000000F /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
 		F00100000000000000000016 /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
 		F00100000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00100000000000000000020 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,6 +102,7 @@
 				F00100000000000000000015 /* TapCNN.mlpackage */,
 				F00100000000000000000009 /* MatchPoint.entitlements */,
 				F00100000000000000000004 /* Assets.xcassets */,
+				F00100000000000000000020 /* PrivacyInfo.xcprivacy */,
 			);
 			path = MatchPoint;
 			sourceTree = "<group>";
@@ -171,6 +174,7 @@
 			files = (
 				B00100000000000000000004 /* Assets.xcassets in Resources */,
 				B00100000000000000000015 /* TapCNN.mlpackage in Resources */,
+				B00100000000000000000020 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
