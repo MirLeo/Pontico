@@ -1,10 +1,11 @@
 theme: jekyll-theme-cayman
-title: CourtSwipe
-description: Privacy Policy & Support for the CourtSwipe Apple Watch app
+title: Pontico
+description: Privacy Policy & Support for the Pontico Apple Watch app
 
 exclude:
-  - MatchPoint/
-  - MatchPoint.xcodeproj/
+  - Pontico/
+  - Pontico.xcodeproj/
+  - PonticoContainer/
   - AppStoreListing.md
   - Gemfile
   - Gemfile.lock

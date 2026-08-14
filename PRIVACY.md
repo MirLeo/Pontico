@@ -3,11 +3,11 @@ title: Privacy Policy
 permalink: /privacy/
 ---
 
-# CourtSwipe: Score Keeper — Privacy Policy
+# Pontico: Score Keeper — Privacy Policy
 
 _Last updated: August 11, 2026_
 
-CourtSwipe: Score Keeper ("CourtSwipe") does not collect, store, or transmit any personal data.
+Pontico: Score Keeper ("Pontico") does not collect, store, or transmit any personal data.
 
 - No account or sign-in is required or offered.
 - No analytics, advertising, or tracking SDKs are included.

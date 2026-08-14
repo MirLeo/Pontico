@@ -1,15 +1,15 @@
 # App Store Connect listing copy
 
-Draft copy for the "CourtSwipe: Score Keeper" listing. Paste directly into the corresponding
+Draft copy for the "Pontico: Score Keeper" listing. Paste directly into the corresponding
 App Store Connect fields. Character counts are noted so you can sanity-check after any edits —
 Apple enforces hard limits on Name/Subtitle/Keywords.
 
 ## Name (30 char max)
 
 ```
-CourtSwipe: Score Keeper
+Pontico: Score Keeper
 ```
-24 characters.
+22 characters.
 
 ## Subtitle (30 char max)
 
@@ -35,7 +35,7 @@ scoreboard,tracker,rally,racquet,wrist,undo,sports,match,counter,points,sets,gam
 ## Description (4000 char max, not indexed for search but drives conversion)
 
 ```
-CourtSwipe turns your Apple Watch into a courtside scoreboard — no phone, no clipboard, no losing track mid-rally.
+Pontico turns your Apple Watch into a courtside scoreboard — no phone, no clipboard, no losing track mid-rally.
 
 Built for players who want the score on their wrist and nothing else. One swipe scores a point, no digging through menus mid-match.
 
@@ -59,9 +59,9 @@ BUILT FOR THE COURT, NOT THE COUCH
 • A short first-launch tutorial shows you every gesture before your first match
 
 PRIVACY, KEPT SIMPLE
-CourtSwipe doesn't ask for an account, doesn't need your health data, and doesn't send anything anywhere. Your match stays on your watch.
+Pontico doesn't ask for an account, doesn't need your health data, and doesn't send anything anywhere. Your match stays on your watch.
 
-Whether it's a friendly tennis set, a padel match with friends, or a fast pickleball rally, CourtSwipe keeps the score so you don't have to.
+Whether it's a friendly tennis set, a padel match with friends, or a fast pickleball rally, Pontico keeps the score so you don't have to.
 ```
 
 ## What's New (leave blank for the very first submission — only needed on updates)
@@ -104,19 +104,19 @@ App Store Connect has no standalone "watchOS" platform — every listing is tech
 record, and a watch-only app must ship as a minimal iOS "container" with the real watch app
 embedded inside it. This project has **two schemes**:
 
-- **`MatchPoint`** — the watch app itself. Use this for day-to-day development: build/run
+- **`Pontico`** — the watch app itself. Use this for day-to-day development: build/run
   directly to a Watch simulator or paired Watch.
-- **`CourtSwipe`** — the iOS container that embeds the built `MatchPoint.app` under `Watch/`.
+- **`PonticoContainer`** — the iOS container that embeds the built `Pontico.app` under `Watch/`.
   **This is the one to Archive and upload for App Store submission.** It never runs on a real
   iPhone (`LSApplicationLaunchProhibited` is set) — it exists purely so Xcode/App Store Connect
   have an iOS bundle to package and distribute.
 
-The container carries the public bundle ID (`com.mirleo.MatchPoint`, registered as an App ID in
-the Developer portal); the watch app itself now carries the nested `com.mirleo.MatchPoint.watchkitapp`
+The container carries the public bundle ID (`com.mirleo.Pontico`, registered as an App ID in
+the Developer portal); the watch app itself now carries the nested `com.mirleo.Pontico.watchkitapp`
 identifier, which also needs registering as its own explicit App ID before Xcode can generate a
 distribution provisioning profile for it.
 
-To archive: select the **CourtSwipe** scheme, destination **Any iOS Device**, then
+To archive: select the **PonticoContainer** scheme, destination **Any iOS Device**, then
 **Product → Archive**, then **Distribute App → App Store Connect → Upload** from the Organizer.
 
 ## Category

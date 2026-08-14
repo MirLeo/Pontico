@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct MatchPointApp: App {
+struct PonticoApp: App {
     @StateObject private var scoreModel = ScoreModel()
 
     var body: some Scene {

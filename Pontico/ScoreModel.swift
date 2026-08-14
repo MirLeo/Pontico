@@ -25,21 +25,21 @@ final class ScoreModel: ObservableObject {
     private let defaults = UserDefaults.standard
 
     private enum Keys {
-        static let profile = "MatchPoint.profile"
-        static let hasSeenOnboarding = "MatchPoint.hasSeenOnboarding"
-        static let hasSeenWorkoutTip = "MatchPoint.hasSeenWorkoutTip"
-        static let generalHome = "MatchPoint.general.home"
-        static let generalAway = "MatchPoint.general.away"
-        static let generalHistory = "MatchPoint.general.history"
-        static let tennisState = "MatchPoint.tennis.state"
-        static let tennisHistory = "MatchPoint.tennis.history"
-        static let padelState = "MatchPoint.padel.state"
-        static let padelHistory = "MatchPoint.padel.history"
-        static let pickleballState = "MatchPoint.pickleball.state"
-        static let pickleballHistory = "MatchPoint.pickleball.history"
-        static let legacyHome = "MatchPoint.score.home"
-        static let legacyAway = "MatchPoint.score.away"
-        static let legacyHistory = "MatchPoint.score.history"
+        static let profile = "Pontico.profile"
+        static let hasSeenOnboarding = "Pontico.hasSeenOnboarding"
+        static let hasSeenWorkoutTip = "Pontico.hasSeenWorkoutTip"
+        static let generalHome = "Pontico.general.home"
+        static let generalAway = "Pontico.general.away"
+        static let generalHistory = "Pontico.general.history"
+        static let tennisState = "Pontico.tennis.state"
+        static let tennisHistory = "Pontico.tennis.history"
+        static let padelState = "Pontico.padel.state"
+        static let padelHistory = "Pontico.padel.history"
+        static let pickleballState = "Pontico.pickleball.state"
+        static let pickleballHistory = "Pontico.pickleball.history"
+        static let legacyHome = "Pontico.score.home"
+        static let legacyAway = "Pontico.score.away"
+        static let legacyHistory = "Pontico.score.history"
     }
 
     init() {

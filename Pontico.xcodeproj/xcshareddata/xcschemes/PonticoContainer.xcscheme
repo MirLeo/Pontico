@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "T00100000000000000000001"
-               BuildableName = "MatchPoint.app"
-               BlueprintName = "MatchPoint"
-               ReferencedContainer = "container:MatchPoint.xcodeproj">
+               BlueprintIdentifier = "T00100000000000000000002"
+               BuildableName = "PonticoContainer.app"
+               BlueprintName = "PonticoContainer"
+               ReferencedContainer = "container:Pontico.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -43,10 +43,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "T00100000000000000000001"
-            BuildableName = "MatchPoint.app"
-            BlueprintName = "MatchPoint"
-            ReferencedContainer = "container:MatchPoint.xcodeproj">
+            BlueprintIdentifier = "T00100000000000000000002"
+            BuildableName = "PonticoContainer.app"
+            BlueprintName = "PonticoContainer"
+            ReferencedContainer = "container:Pontico.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -60,10 +60,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "T00100000000000000000001"
-            BuildableName = "MatchPoint.app"
-            BlueprintName = "MatchPoint"
-            ReferencedContainer = "container:MatchPoint.xcodeproj">
+            BlueprintIdentifier = "T00100000000000000000002"
+            BuildableName = "PonticoContainer.app"
+            BlueprintName = "PonticoContainer"
+            ReferencedContainer = "container:Pontico.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -35,7 +35,7 @@ struct ProfilePickerView: View {
             }
 
             Section {
-                Text("CourtSwipe")
+                Text("Pontico")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
