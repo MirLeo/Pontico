@@ -74,8 +74,8 @@ Once the repo is on GitHub, point App Store Connect at one of:
 
 **Fastest (works the moment the repo is public), no setup:**
 ```
-https://github.com/MirLeo/courtswipe/blob/main/SUPPORT.md
-https://github.com/MirLeo/courtswipe/blob/main/PRIVACY.md
+https://github.com/MirLeo/Pontico/blob/main/SUPPORT.md
+https://github.com/MirLeo/Pontico/blob/main/PRIVACY.md
 ```
 
 **Cleaner presentation (GitHub Pages) — already set up in this repo:**
@@ -86,8 +86,8 @@ sets the Cayman theme and excludes the Xcode project from the build. Just flip t
 3. Save — GitHub builds the Jekyll site automatically (a couple minutes the first time).
 4. Your pages land at:
    ```
-   https://mirleo.github.io/courtswipe/support/
-   https://mirleo.github.io/courtswipe/privacy/
+   https://mirleo.github.io/Pontico/support/
+   https://mirleo.github.io/Pontico/privacy/
    ```
 
 Both files now use `courtswipeapp@gmail.com` and a real "last updated" date — no placeholders left.
