@@ -5,7 +5,7 @@ permalink: /support/
 
 # Pontico: Score Keeper — Support
 
-Need help or found a bug? Email [courtswipeapp@gmail.com](mailto:courtswipeapp@gmail.com) and we'll get back to you.
+Need help or found a bug? Email [mirazimisaeed@gmail.com](mailto:mirazimisaeed@gmail.com) and we'll get back to you.
 
 ## Frequently asked
 
