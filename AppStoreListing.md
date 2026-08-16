@@ -90,7 +90,7 @@ sets the Cayman theme and excludes the Xcode project from the build. Just flip t
    https://mirleo.github.io/Pontico/privacy/
    ```
 
-Both files now use `courtswipeapp@gmail.com` and a real "last updated" date — no placeholders left.
+Both files now use `mirazimisaeed@gmail.com` and a real "last updated" date — no placeholders left.
 
 ## App Privacy questionnaire (App Store Connect "App Privacy" section)
 

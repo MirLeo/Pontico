@@ -17,4 +17,4 @@ Pontico: Score Keeper ("Pontico") does not collect, store, or transmit any perso
 
 If this policy changes in the future, this page will be updated and the date above revised.
 
-Questions about this policy can be sent to [courtswipeapp@gmail.com](mailto:courtswipeapp@gmail.com).
+Questions about this policy can be sent to [mirazimisaeed@gmail.com](mailto:mirazimisaeed@gmail.com).
