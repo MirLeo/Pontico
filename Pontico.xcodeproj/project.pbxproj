@@ -10,36 +10,17 @@
 		B00100000000000000000001 /* PonticoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000001 /* PonticoApp.swift */; };
 		B00100000000000000000002 /* ScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000002 /* ScoreboardView.swift */; };
 		B00100000000000000000003 /* ScoreModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000003 /* ScoreModel.swift */; };
+		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
 		B00100000000000000000005 /* ScoreProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000005 /* ScoreProfile.swift */; };
 		B00100000000000000000006 /* TennisMatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000006 /* TennisMatchState.swift */; };
 		B00100000000000000000007 /* ProfilePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000007 /* ProfilePickerView.swift */; };
 		B00100000000000000000008 /* PickleballMatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000008 /* PickleballMatchState.swift */; };
 		B00100000000000000000018 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000018 /* OnboardingView.swift */; };
 		B00100000000000000000019 /* WorkoutInterruptionTipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000019 /* WorkoutInterruptionTipView.swift */; };
-		B00100000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000004 /* Assets.xcassets */; };
 		B00100000000000000000020 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000020 /* PrivacyInfo.xcprivacy */; };
 		B00100000000000000000021 /* ContainerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000021 /* ContainerApp.swift */; };
 		B00100000000000000000022 /* Pontico.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E00100000000000000000001 /* Pontico.app */; settings = {ATTRIBUTES = (RemoveHeaderOnCopy, ); }; };
 /* End PBXBuildFile section */
-
-/* Begin PBXFileReference section */
-		E00100000000000000000001 /* Pontico.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pontico.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		F00100000000000000000001 /* PonticoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PonticoApp.swift; sourceTree = "<group>"; };
-		F00100000000000000000002 /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
-		F00100000000000000000003 /* ScoreModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreModel.swift; sourceTree = "<group>"; };
-		F00100000000000000000005 /* ScoreProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreProfile.swift; sourceTree = "<group>"; };
-		F00100000000000000000006 /* TennisMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TennisMatchState.swift; sourceTree = "<group>"; };
-		F00100000000000000000007 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePickerView.swift; sourceTree = "<group>"; };
-		F00100000000000000000008 /* PickleballMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickleballMatchState.swift; sourceTree = "<group>"; };
-		F00100000000000000000018 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		F00100000000000000000019 /* WorkoutInterruptionTipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutInterruptionTipView.swift; sourceTree = "<group>"; };
-		F00100000000000000000009 /* Pontico.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Pontico.entitlements; sourceTree = "<group>"; };
-		F00100000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		F00100000000000000000020 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		E00100000000000000000002 /* PonticoContainer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PonticoContainer.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		F00100000000000000000021 /* ContainerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContainerApp.swift; sourceTree = "<group>"; };
-		F00100000000000000000022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-/* End PBXFileReference section */
 
 /* Begin PBXContainerItemProxy section */
 		CIP00100000000000000000001 /* PBXContainerItemProxy */ = {
@@ -64,6 +45,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		E00100000000000000000001 /* Pontico.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pontico.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E00100000000000000000002 /* PonticoContainer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PonticoContainer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00100000000000000000001 /* PonticoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PonticoApp.swift; sourceTree = "<group>"; };
+		F00100000000000000000002 /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
+		F00100000000000000000003 /* ScoreModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreModel.swift; sourceTree = "<group>"; };
+		F00100000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00100000000000000000005 /* ScoreProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreProfile.swift; sourceTree = "<group>"; };
+		F00100000000000000000006 /* TennisMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TennisMatchState.swift; sourceTree = "<group>"; };
+		F00100000000000000000007 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePickerView.swift; sourceTree = "<group>"; };
+		F00100000000000000000008 /* PickleballMatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickleballMatchState.swift; sourceTree = "<group>"; };
+		F00100000000000000000009 /* Pontico.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Pontico.entitlements; sourceTree = "<group>"; };
+		F00100000000000000000018 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F00100000000000000000019 /* WorkoutInterruptionTipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutInterruptionTipView.swift; sourceTree = "<group>"; };
+		F00100000000000000000020 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F00100000000000000000021 /* ContainerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContainerApp.swift; sourceTree = "<group>"; };
+		F00100000000000000000022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		FW00100000000000000000001 /* Frameworks */ = {
@@ -372,7 +372,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Pontico/Pontico.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = ZZ7J76J974;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -388,6 +388,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mirleo.Pontico.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -402,7 +403,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Pontico/Pontico.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = ZZ7J76J974;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -418,6 +419,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mirleo.Pontico.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -430,7 +432,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = ZZ7J76J974;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = PonticoContainer/Info.plist;
@@ -443,6 +445,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mirleo.Pontico;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				SKIP_INSTALL = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -454,7 +457,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = ZZ7J76J974;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = PonticoContainer/Info.plist;
@@ -467,6 +470,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mirleo.Pontico;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				SKIP_INSTALL = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
