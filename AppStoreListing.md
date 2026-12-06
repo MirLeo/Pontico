@@ -64,6 +64,21 @@ Pontico doesn't ask for an account, doesn't need your health data, and doesn't s
 Whether it's a friendly tennis set, a padel match with friends, or a fast pickleball rally, Pontico keeps the score so you don't have to.
 ```
 
+## In-App Purchase
+
+Create one **non-consumable** product in App Store Connect before the next upload, with this exact ID:
+
+```
+com.mirleo.Pontico.pairUnlock
+```
+
+- Reference name: **Pair Mode**
+- Type: Non-Consumable
+- Suggested price: **$4.99** (change anytime in App Store Connect)
+- Description: Start unlimited paired matches from this watch. Join stays free.
+
+The app gives **3 free hosted matches** (counted only when the other watch joins), then requires this unlock. Join is always free. Sandbox testing uses `Pontico/Pairing/Pontico.storekit` on the Pontico scheme.
+
 ## What's New (leave blank for the very first submission — only needed on updates)
 
 ## Support URL & Privacy Policy URL
@@ -94,9 +109,14 @@ Both files now use `mirazimisaeed@gmail.com` and a real "last updated" date — 
 
 ## App Privacy questionnaire (App Store Connect "App Privacy" section)
 
-Given the above, the honest answer to "Do you or your third-party partners collect data from
-this app?" is **No** — select **"Data Not Collected"**. This is the simplest possible privacy
-label and a genuine conversion advantage (shows as "No Data Collected" badge on the listing).
+Pair Mode syncs match events through CloudKit, and the Pair Mode unlock is an in-app purchase.
+Answer **Yes** to "Do you or your third-party partners collect data from this app?" and declare:
+
+- **Identifiers → User ID** (iCloud account used by CloudKit) — Linked, not used for tracking, App Functionality
+- **Other Data → Gameplay Content** (join code, sport, score/undo/reset events) — Linked, not used for tracking, App Functionality
+- **Purchases** (one-time Pair Mode unlock) — Linked, not used for tracking, App Functionality
+
+Do **not** claim "Data Not Collected". Solo scoring still stays on-device; see `PRIVACY.md`.
 
 ## Archiving for the App Store
 

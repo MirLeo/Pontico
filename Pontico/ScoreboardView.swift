@@ -14,6 +14,8 @@ extension PickleballMatchState: MatchScoreState {}
 
 struct ScoreboardView: View {
     @ObservedObject var model: ScoreModel
+    @ObservedObject var pairing: PairSessionManager
+    @ObservedObject var pairAccess: PairAccessStore
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     @State private var showResetConfirmation = false
@@ -28,19 +30,19 @@ struct ScoreboardView: View {
 
             ZStack {
                 VStack(spacing: 0) {
-                    switch model.profile {
+                    switch displayProfile {
                     case .general:
-                        generalHalf(score: model.homeScore, height: half, scoreSize: scoreSize, isHome: true)
-                        generalHalf(score: model.awayScore, height: geo.size.height - half, scoreSize: scoreSize, isHome: false)
+                        generalHalf(score: generalHome, height: half, scoreSize: scoreSize, isHome: true)
+                        generalHalf(score: generalAway, height: geo.size.height - half, scoreSize: scoreSize, isHome: false)
                     case .tennis:
-                        matchHalf(state: model.tennis, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
-                        matchHalf(state: model.tennis, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
+                        matchHalf(state: tennisState, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
+                        matchHalf(state: tennisState, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
                     case .padel:
-                        matchHalf(state: model.padel, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
-                        matchHalf(state: model.padel, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
+                        matchHalf(state: padelState, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
+                        matchHalf(state: padelState, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
                     case .pickleball:
-                        matchHalf(state: model.pickleball, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
-                        matchHalf(state: model.pickleball, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
+                        matchHalf(state: pickleballState, height: half, scoreSize: scoreSize, subSize: subSize, isHome: true)
+                        matchHalf(state: pickleballState, height: geo.size.height - half, scoreSize: scoreSize, subSize: subSize, isHome: false)
                     }
                 }
                 .opacity(isLuminanceReduced ? 0.92 : 1.0)
@@ -51,9 +53,20 @@ struct ScoreboardView: View {
                     .simultaneousGesture(longPressGesture)
             }
             .frame(width: geo.size.width, height: geo.size.height)
+            .overlay(alignment: .top) {
+                if pairing.isConnected {
+                    Text("Paired")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(.black.opacity(0.38), in: Capsule())
+                        .padding(.top, 4)
+                }
+            }
             .overlay(alignment: .bottomTrailing) {
                 NavigationLink {
-                    ProfilePickerView(model: model)
+                    ProfilePickerView(model: model, pairing: pairing, pairAccess: pairAccess)
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                         .font(.system(size: 15, weight: .semibold))
@@ -64,8 +77,8 @@ struct ScoreboardView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Mode")
-                .padding(.trailing, 8)
-                .padding(.bottom, 8)
+                .padding(.trailing, 16)
+                .padding(.bottom, 14)
             }
         }
         .ignoresSafeArea()
@@ -73,7 +86,11 @@ struct ScoreboardView: View {
         .alert(resetTitle, isPresented: $showResetConfirmation) {
             Button("Cancel", role: .cancel) {}
             Button("Reset", role: .destructive) {
-                model.reset()
+                if pairing.isConnected {
+                    pairing.endPairedSession()
+                } else {
+                    model.reset()
+                }
                 playHaptic(.success)
             }
         } message: {
@@ -81,7 +98,18 @@ struct ScoreboardView: View {
         }
     }
 
+    private var displayProfile: ScoreProfile {
+        pairing.isConnected ? pairing.sport : model.profile
+    }
+
+    private var generalHome: Int { pairing.isConnected ? pairing.engine.generalHome : model.homeScore }
+    private var generalAway: Int { pairing.isConnected ? pairing.engine.generalAway : model.awayScore }
+    private var tennisState: TennisMatchState { pairing.isConnected ? pairing.engine.tennis : model.tennis }
+    private var padelState: TennisMatchState { pairing.isConnected ? pairing.engine.padel : model.padel }
+    private var pickleballState: PickleballMatchState { pairing.isConnected ? pairing.engine.pickleball : model.pickleball }
+
     private var resetTitle: String {
+        if pairing.isConnected { return "End paired session?" }
         switch model.profile {
         case .general: return "Reset scores?"
         case .tennis, .padel, .pickleball: return "Reset match?"
@@ -89,6 +117,9 @@ struct ScoreboardView: View {
     }
 
     private var resetMessage: String {
+        if pairing.isConnected {
+            return "This clears the score and ends the session on both watches."
+        }
         switch model.profile {
         case .general:
             return "This clears both sides and cannot be undone."
@@ -132,7 +163,7 @@ struct ScoreboardView: View {
                     // corner, without shifting the text's visual center off from the score digit
                     // above it — trailing-only padding looked "misaligned" on wider screens (Ultra)
                     // once the caption fit on one line instead of wrapping.
-                    .padding(.horizontal, isHome ? 0 : 40)
+                    .padding(.horizontal, isHome ? 0 : 48)
             }
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
@@ -152,26 +183,56 @@ struct ScoreboardView: View {
                 let dy = value.translation.height
                 if abs(dy) >= abs(dx) {
                     if dy < -swipeThreshold {
-                        if !canScore { return }
-                        model.pointHome()
-                        playHaptic(.success)
+                        scoreUp()
                         return
                     }
                     if dy > swipeThreshold {
-                        if !canScore { return }
-                        model.pointAway()
-                        playHaptic(.stop)
+                        scoreDown()
                         return
                     }
                 } else if dx < -swipeThreshold {
-                    if model.canUndo {
-                        model.undo()
-                        playHaptic(.click)
-                    } else {
-                        playHaptic(.failure)
-                    }
+                    undoSwipe()
                 }
             }
+    }
+
+    private func scoreUp() {
+        if model.inputMethod.usesMotionDoubleTap { return }
+        if pairing.isConnected {
+            guard !pairing.engine.matchComplete else { return }
+            pairing.scoreOwnSide()
+            playHaptic(.success)
+            return
+        }
+        guard canScore else { return }
+        model.pointHome()
+        playHaptic(.success)
+    }
+
+    private func scoreDown() {
+        if pairing.isConnected {
+            // Each watch only scores its own side during a paired session — the partner's
+            // side can only be scored from the partner's own watch.
+            playHaptic(.failure)
+            return
+        }
+        guard canScore else { return }
+        model.pointAway()
+        playHaptic(.stop)
+    }
+
+    private func undoSwipe() {
+        if pairing.isConnected {
+            pairing.undoLast()
+            playHaptic(.click)
+            return
+        }
+        if model.canUndo {
+            model.undo()
+            playHaptic(.click)
+        } else {
+            playHaptic(.failure)
+        }
     }
 
     private var canScore: Bool {
@@ -201,19 +262,6 @@ private enum ScoreboardPalette {
     static let awayBackground = Color(red: 0.95, green: 0.22, blue: 0.21)
 }
 
-extension TennisMatchState {
-    func detailLine(isHome: Bool) -> String {
-        if matchComplete {
-            return "Final \(homeSets)–\(awaySets) sets"
-        }
-        if inTiebreak {
-            return "Tiebreak · \(homeSets)–\(awaySets) sets"
-        }
-        let g = isHome ? homeGames : awayGames
-        return "\(g) games · \(homeSets)–\(awaySets) sets"
-    }
-}
-
 #Preview {
-    ScoreboardView(model: ScoreModel())
+    ScoreboardView(model: ScoreModel(), pairing: PairSessionManager(), pairAccess: PairAccessStore())
 }

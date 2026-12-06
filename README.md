@@ -30,6 +30,14 @@ Each profile keeps its **own** score state and undo history, and is remembered a
 
 A short onboarding tutorial walks through these gestures on first launch, and can be replayed anytime from Settings.
 
+## Pair Mode
+
+Sync a match between two Apple Watches over iCloud (CloudKit) — no iPhone or same-family account required.
+
+1. On one watch, open **Settings → Pair Mode → Start Paired Session** and share the code shown.
+2. On the other watch, open **Settings → Pair Mode → Join a Paired Session** and enter the code.
+3. Each watch scores its own side by swiping up; swipe left undoes the last point from either watch; long-press to reset ends the session for both.
+
 ## Features
 
 - Haptic feedback on score, undo, and reset

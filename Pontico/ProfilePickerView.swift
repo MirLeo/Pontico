@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ProfilePickerView: View {
     @ObservedObject var model: ScoreModel
+    @ObservedObject var pairing: PairSessionManager
+    @ObservedObject var pairAccess: PairAccessStore
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -20,6 +22,28 @@ struct ProfilePickerView: View {
                             }
                         }
                     }
+                }
+            }
+
+            if DoubleTapExperiment.isEnabled {
+                Section {
+                    Toggle(
+                        "Double tap to score",
+                        isOn: Binding(
+                            get: { model.inputMethod == .doubleHandTap },
+                            set: { model.setInputMethod($0 ? .doubleHandTap : .swipe) }
+                        )
+                    )
+                } footer: {
+                    Text("Experimental. A double tap on your watch scores your side. Swipe up is turned off; swipe down, undo, and reset still work.")
+                }
+            }
+
+            Section {
+                NavigationLink {
+                    PairSessionView(model: model, pairing: pairing, pairAccess: pairAccess)
+                } label: {
+                    Label(pairing.isConnected ? "Pair Mode · Connected" : "Pair Mode", systemImage: "personalhotspot")
                 }
             }
 
@@ -48,11 +72,14 @@ struct ProfilePickerView: View {
                 Button("Done") { dismiss() }
             }
         }
+        .onChange(of: pairing.isConnected) { _, connected in
+            if connected { dismiss() }
+        }
     }
 }
 
 #Preview {
     NavigationStack {
-        ProfilePickerView(model: ScoreModel())
+        ProfilePickerView(model: ScoreModel(), pairing: PairSessionManager(), pairAccess: PairAccessStore())
     }
 }
