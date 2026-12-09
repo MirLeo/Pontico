@@ -59,7 +59,7 @@ BUILT FOR THE COURT, NOT THE COUCH
 • A short first-launch tutorial shows you every gesture before your first match
 
 PRIVACY, KEPT SIMPLE
-Pontico doesn't ask for an account, doesn't need your health data, and doesn't send anything anywhere. Your match stays on your watch.
+Pontico doesn't ask for an account and doesn't need your health data. Solo scoring stays on your watch. Pair Mode is optional: when you choose it, two watches sync a live match through your iCloud account using Apple's CloudKit, and nothing is sent to any third party or advertiser.
 
 Whether it's a friendly tennis set, a padel match with friends, or a fast pickleball rally, Pontico keeps the score so you don't have to.
 ```
