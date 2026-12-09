@@ -1,0 +1,31 @@
+{
+  "identifier" : "A7C3E91B",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "B8D4F02C",
+      "localizations" : [
+        {
+          "description" : "Start unlimited paired matches from this watch. Join stays free.",
+          "displayName" : "Pair Mode",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.mirleo.Pontico.pairUnlock",
+      "referenceName" : "Pair Mode",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

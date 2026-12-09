@@ -104,3 +104,16 @@ struct TennisMatchState: Codable, Equatable {
         awayPoints = 0
     }
 }
+
+extension TennisMatchState {
+    func detailLine(isHome: Bool) -> String {
+        if matchComplete {
+            return "Final \(homeSets)–\(awaySets) sets"
+        }
+        if inTiebreak {
+            return "Tiebreak · \(homeSets)–\(awaySets) sets"
+        }
+        let g = isHome ? homeGames : awayGames
+        return "\(g) games · \(homeSets)–\(awaySets) sets"
+    }
+}

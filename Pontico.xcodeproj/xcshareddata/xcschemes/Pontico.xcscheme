@@ -45,10 +45,12 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "T00100000000000000000001"
             BuildableName = "Pontico.app"
-            BlueprintName = "Pontico"
             ReferencedContainer = "container:Pontico.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <StoreKitConfigurationFileReference
+         identifier = "../../../Pontico/Pairing/Pontico.storekit">
+      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -62,7 +64,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "T00100000000000000000001"
             BuildableName = "Pontico.app"
-            BlueprintName = "Pontico"
             ReferencedContainer = "container:Pontico.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

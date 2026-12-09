@@ -3,6 +3,7 @@ import Foundation
 
 final class ScoreModel: ObservableObject {
     @Published private(set) var profile: ScoreProfile = .general
+    @Published private(set) var inputMethod: ScoreInputMethod = .swipe
 
     @Published private(set) var hasSeenOnboarding = false
     @Published var onboardingReplayRequested = false
@@ -26,6 +27,7 @@ final class ScoreModel: ObservableObject {
 
     private enum Keys {
         static let profile = "Pontico.profile"
+        static let inputMethod = "Pontico.inputMethod"
         static let hasSeenOnboarding = "Pontico.hasSeenOnboarding"
         static let hasSeenWorkoutTip = "Pontico.hasSeenWorkoutTip"
         static let generalHome = "Pontico.general.home"
@@ -58,6 +60,18 @@ final class ScoreModel: ObservableObject {
     func setProfile(_ newProfile: ScoreProfile) {
         profile = newProfile
         defaults.set(newProfile.rawValue, forKey: Keys.profile)
+        syncWidgetSnapshot()
+    }
+
+    func setInputMethod(_ method: ScoreInputMethod) {
+        let resolved = DoubleTapExperiment.isEnabled ? method : .swipe
+        guard resolved != inputMethod else { return }
+        inputMethod = resolved
+        if resolved == .swipe {
+            defaults.removeObject(forKey: Keys.inputMethod)
+        } else {
+            defaults.set(resolved.rawValue, forKey: Keys.inputMethod)
+        }
     }
 
     func completeOnboarding() {
@@ -182,6 +196,7 @@ final class ScoreModel: ObservableObject {
             pickleballHistory.removeAll()
             savePickleball()
         }
+        setWidgetMatchActive(false)
     }
 
     private func pushGeneralHistory() {
@@ -219,6 +234,7 @@ final class ScoreModel: ObservableObject {
         if let data = try? JSONEncoder().encode(pairs) {
             defaults.set(data, forKey: Keys.generalHistory)
         }
+        syncWidgetSnapshot()
     }
 
     private func saveTennis() {
@@ -227,6 +243,7 @@ final class ScoreModel: ObservableObject {
         }
         let histData = try? JSONEncoder().encode(tennisHistory)
         defaults.set(histData, forKey: Keys.tennisHistory)
+        syncWidgetSnapshot()
     }
 
     private func savePadel() {
@@ -235,6 +252,7 @@ final class ScoreModel: ObservableObject {
         }
         let histData = try? JSONEncoder().encode(padelHistory)
         defaults.set(histData, forKey: Keys.padelHistory)
+        syncWidgetSnapshot()
     }
 
     private func savePickleball() {
@@ -243,6 +261,7 @@ final class ScoreModel: ObservableObject {
         }
         let histData = try? JSONEncoder().encode(pickleballHistory)
         defaults.set(histData, forKey: Keys.pickleballHistory)
+        syncWidgetSnapshot()
     }
 
     private func load() {
@@ -251,6 +270,13 @@ final class ScoreModel: ObservableObject {
         if let raw = defaults.string(forKey: Keys.profile),
            let p = ScoreProfile(rawValue: raw) {
             profile = p
+        }
+        if DoubleTapExperiment.isEnabled,
+           let raw = defaults.string(forKey: Keys.inputMethod),
+           let method = ScoreInputMethod(rawValue: raw) {
+            inputMethod = method
+        } else {
+            inputMethod = .swipe
         }
 
         homeScore = defaults.integer(forKey: Keys.generalHome)
@@ -292,6 +318,7 @@ final class ScoreModel: ObservableObject {
 
         hasSeenOnboarding = defaults.bool(forKey: Keys.hasSeenOnboarding)
         hasSeenWorkoutTip = defaults.bool(forKey: Keys.hasSeenWorkoutTip)
+        syncWidgetSnapshot()
     }
 
     private func migrateLegacyIfNeeded() {

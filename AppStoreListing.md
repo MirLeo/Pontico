@@ -59,12 +59,33 @@ BUILT FOR THE COURT, NOT THE COUCH
 • A short first-launch tutorial shows you every gesture before your first match
 
 PRIVACY, KEPT SIMPLE
-Pontico doesn't ask for an account, doesn't need your health data, and doesn't send anything anywhere. Your match stays on your watch.
+Pontico doesn't ask for an account and doesn't need your health data. Solo scoring stays on your watch. Pair Mode is optional: when you choose it, two watches sync a live match through your iCloud account using Apple's CloudKit, and nothing is sent to any third party or advertiser.
 
 Whether it's a friendly tennis set, a padel match with friends, or a fast pickleball rally, Pontico keeps the score so you don't have to.
 ```
 
+## In-App Purchase
+
+Create one **non-consumable** product in App Store Connect before the next upload, with this exact ID:
+
+```
+com.mirleo.Pontico.pairUnlock
+```
+
+- Reference name: **Pair Mode**
+- Type: Non-Consumable
+- Suggested price: **$4.99** (change anytime in App Store Connect)
+- Description: Start unlimited paired matches from this watch. Join stays free.
+
+The app gives **3 free hosted matches** (counted only when the other watch joins), then requires this unlock. Join is always free. Sandbox testing uses `Pontico/Pairing/Pontico.storekit` on the Pontico scheme.
+
 ## What's New (leave blank for the very first submission — only needed on updates)
+
+Pair Mode: sync a live match between two watches with a 4-digit code. Host a paired match on one watch, join from the other, and both watches show the same score.
+
+Smart Stack widget: keep the current score one glance away on your watch face.
+
+Pair Mode includes 3 free hosted matches. After that, a one-time unlock starts unlimited paired matches. Joining is always free.
 
 ## Support URL & Privacy Policy URL
 
@@ -94,9 +115,14 @@ Both files now use `mirazimisaeed@gmail.com` and a real "last updated" date — 
 
 ## App Privacy questionnaire (App Store Connect "App Privacy" section)
 
-Given the above, the honest answer to "Do you or your third-party partners collect data from
-this app?" is **No** — select **"Data Not Collected"**. This is the simplest possible privacy
-label and a genuine conversion advantage (shows as "No Data Collected" badge on the listing).
+Pair Mode syncs match events through CloudKit, and the Pair Mode unlock is an in-app purchase.
+Answer **Yes** to "Do you or your third-party partners collect data from this app?" and declare:
+
+- **Identifiers → User ID** (iCloud account used by CloudKit) — Linked, not used for tracking, App Functionality
+- **Other Data → Gameplay Content** (join code, sport, score/undo/reset events) — Linked, not used for tracking, App Functionality
+- **Purchases** (one-time Pair Mode unlock) — Linked, not used for tracking, App Functionality
+
+Do **not** claim "Data Not Collected". Solo scoring still stays on-device; see `PRIVACY.md`.
 
 ## Archiving for the App Store
 
