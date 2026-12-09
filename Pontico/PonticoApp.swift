@@ -105,6 +105,9 @@ private struct RootView: View {
     }
 
     private func syncDoubleTapMotion() {
-        doubleTapMotion.setActive(scoreModel.inputMethod.usesMotionDoubleTap)
+        doubleTapMotion.setActive(
+            scoreModel.inputMethod.usesMotionDoubleTap,
+            detectorKind: scoreModel.inputMethod.motionDetectorKind ?? .heuristic
+        )
     }
 }

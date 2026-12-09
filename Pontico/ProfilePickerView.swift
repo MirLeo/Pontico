@@ -27,13 +27,17 @@ struct ProfilePickerView: View {
 
             if DoubleTapExperiment.isEnabled {
                 Section {
-                    Toggle(
-                        "Double tap to score",
-                        isOn: Binding(
-                            get: { model.inputMethod == .doubleHandTap },
-                            set: { model.setInputMethod($0 ? .doubleHandTap : .swipe) }
+                    Picker(
+                        "Scoring",
+                        selection: Binding(
+                            get: { model.inputMethod },
+                            set: { model.setInputMethod($0) }
                         )
-                    )
+                    ) {
+                        ForEach(ScoreInputMethod.allCases) { method in
+                            Text(method.title).tag(method)
+                        }
+                    }
                 } footer: {
                     Text("Experimental. A double tap on your watch scores your side. Swipe up is turned off; swipe down, undo, and reset still work.")
                 }

@@ -10,6 +10,7 @@ enum DoubleTapExperiment {
 enum ScoreInputMethod: String, CaseIterable, Codable, Identifiable {
     case swipe
     case doubleHandTap
+    case doubleHandTapML
 
     var id: String { rawValue }
 
@@ -17,10 +18,20 @@ enum ScoreInputMethod: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .swipe: return "Swipe"
         case .doubleHandTap: return "Double tap"
+        case .doubleHandTapML: return "Double tap (ML)"
         }
     }
 
+    /// Whether this input method needs Core Motion double-tap detection.
     var usesMotionDoubleTap: Bool {
-        DoubleTapExperiment.isEnabled && self == .doubleHandTap
+        DoubleTapExperiment.isEnabled && motionDetectorKind != nil
+    }
+
+    var motionDetectorKind: DoubleTapDetectorKind? {
+        switch self {
+        case .swipe: return nil
+        case .doubleHandTap: return .heuristic
+        case .doubleHandTapML: return .cnn
+        }
     }
 }

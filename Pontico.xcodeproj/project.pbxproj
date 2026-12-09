@@ -42,6 +42,9 @@
 		B00100000000000000000042 /* DoubleTapDebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000043 /* DoubleTapDebugSnapshot.swift */; };
 		B00100000000000000000043 /* OrientationGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000044 /* OrientationGate.swift */; };
 		B00100000000000000000044 /* PairAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000045 /* PairAccessStore.swift */; };
+		B00100000000000000000050 /* DoubleTapCNNDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000050 /* DoubleTapCNNDetector.swift */; };
+		B00100000000000000000051 /* MotionRingBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000051 /* MotionRingBuffer.swift */; };
+		B00100000000000000000052 /* TapCNN.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000052 /* TapCNN.mlpackage */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -124,6 +127,9 @@
 		F00100000000000000000043 /* DoubleTapDebugSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapDebugSnapshot.swift; sourceTree = "<group>"; };
 		F00100000000000000000044 /* OrientationGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationGate.swift; sourceTree = "<group>"; };
 		F00100000000000000000045 /* PairAccessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairAccessStore.swift; sourceTree = "<group>"; };
+		F00100000000000000000050 /* DoubleTapCNNDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapCNNDetector.swift; sourceTree = "<group>"; };
+		F00100000000000000000051 /* MotionRingBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionRingBuffer.swift; sourceTree = "<group>"; };
+		F00100000000000000000052 /* TapCNN.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = TapCNN.mlpackage; sourceTree = "<group>"; };
 		F00100000000000000000046 /* Pontico.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pontico.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -248,6 +254,9 @@
 				F00100000000000000000042 /* DoubleTapDetector.swift */,
 				F00100000000000000000043 /* DoubleTapDebugSnapshot.swift */,
 				F00100000000000000000044 /* OrientationGate.swift */,
+				F00100000000000000000050 /* DoubleTapCNNDetector.swift */,
+				F00100000000000000000051 /* MotionRingBuffer.swift */,
+				F00100000000000000000052 /* TapCNN.mlpackage */,
 			);
 			path = DoubleTap;
 			sourceTree = "<group>";
@@ -355,6 +364,7 @@
 			files = (
 				B00100000000000000000004 /* Assets.xcassets in Resources */,
 				B00100000000000000000020 /* PrivacyInfo.xcprivacy in Resources */,
+				B00100000000000000000052 /* TapCNN.mlpackage in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -390,6 +400,8 @@
 				B00100000000000000000041 /* DoubleTapDetector.swift in Sources */,
 				B00100000000000000000042 /* DoubleTapDebugSnapshot.swift in Sources */,
 				B00100000000000000000043 /* OrientationGate.swift in Sources */,
+				B00100000000000000000050 /* DoubleTapCNNDetector.swift in Sources */,
+				B00100000000000000000051 /* MotionRingBuffer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
