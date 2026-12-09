@@ -81,6 +81,12 @@ The app gives **3 free hosted matches** (counted only when the other watch joins
 
 ## What's New (leave blank for the very first submission — only needed on updates)
 
+Pair Mode: sync a live match between two watches with a 4-digit code. Host a paired match on one watch, join from the other, and both watches show the same score.
+
+Smart Stack widget: keep the current score one glance away on your watch face.
+
+Pair Mode includes 3 free hosted matches. After that, a one-time unlock starts unlimited paired matches. Joining is always free.
+
 ## Support URL & Privacy Policy URL
 
 Both required fields — the content lives in [`SUPPORT.md`](./SUPPORT.md) and
