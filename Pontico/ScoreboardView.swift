@@ -197,7 +197,9 @@ struct ScoreboardView: View {
     }
 
     private func scoreUp() {
+        #if PONTICO_DOUBLE_TAP
         if model.inputMethod.usesMotionDoubleTap { return }
+        #endif
         if pairing.isConnected {
             guard !pairing.engine.matchComplete else { return }
             pairing.scoreOwnSide()

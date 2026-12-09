@@ -25,23 +25,23 @@ struct ProfilePickerView: View {
                 }
             }
 
-            if DoubleTapExperiment.isEnabled {
-                Section {
-                    Picker(
-                        "Scoring",
-                        selection: Binding(
-                            get: { model.inputMethod },
-                            set: { model.setInputMethod($0) }
-                        )
-                    ) {
-                        ForEach(ScoreInputMethod.allCases) { method in
-                            Text(method.title).tag(method)
-                        }
+            #if PONTICO_DOUBLE_TAP
+            Section {
+                Picker(
+                    "Scoring",
+                    selection: Binding(
+                        get: { model.inputMethod },
+                        set: { model.setInputMethod($0) }
+                    )
+                ) {
+                    ForEach(ScoreInputMethod.allCases) { method in
+                        Text(method.title).tag(method)
                     }
-                } footer: {
-                    Text("Experimental. A double tap on your watch scores your side. Swipe up is turned off; swipe down, undo, and reset still work.")
                 }
+            } footer: {
+                Text("Experimental. A double tap on your watch scores your side. Swipe up is turned off; swipe down, undo, and reset still work.")
             }
+            #endif
 
             Section {
                 NavigationLink {

@@ -14,7 +14,9 @@ struct PonticoApp: App {
 
 private struct RootView: View {
     @ObservedObject var scoreModel: ScoreModel
+    #if PONTICO_DOUBLE_TAP
     @StateObject private var doubleTapMotion = DoubleTapMotionService()
+    #endif
     @StateObject private var pairing = PairSessionManager()
     @StateObject private var pairAccess = PairAccessStore()
     @Environment(\.scenePhase) private var scenePhase
@@ -30,20 +32,21 @@ private struct RootView: View {
             pairing.onHostedMatchBecameActive = { [pairAccess] in
                 pairAccess.recordHostedMatchConnected()
             }
-            if DoubleTapExperiment.isEnabled {
-                wireDoubleTapScoring()
-                syncDoubleTapMotion()
-            }
+            #if PONTICO_DOUBLE_TAP
+            wireDoubleTapScoring()
+            syncDoubleTapMotion()
+            #endif
             if !scoreModel.hasSeenOnboarding {
                 showOnboarding = true
             } else if !scoreModel.hasSeenWorkoutTip {
                 showWorkoutTip = true
             }
         }
+        #if PONTICO_DOUBLE_TAP
         .onChange(of: scoreModel.inputMethod) { _, _ in
-            guard DoubleTapExperiment.isEnabled else { return }
             syncDoubleTapMotion()
         }
+        #endif
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background, .inactive:
@@ -81,6 +84,7 @@ private struct RootView: View {
         }
     }
 
+    #if PONTICO_DOUBLE_TAP
     private func wireDoubleTapScoring() {
         doubleTapMotion.onDoubleTap = { [scoreModel, pairing] in
             guard scoreModel.inputMethod.usesMotionDoubleTap else { return }
@@ -110,4 +114,5 @@ private struct RootView: View {
             detectorKind: scoreModel.inputMethod.motionDetectorKind ?? .heuristic
         )
     }
+    #endif
 }

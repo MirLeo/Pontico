@@ -3,7 +3,9 @@ import Foundation
 
 final class ScoreModel: ObservableObject {
     @Published private(set) var profile: ScoreProfile = .general
+    #if PONTICO_DOUBLE_TAP
     @Published private(set) var inputMethod: ScoreInputMethod = .swipe
+    #endif
 
     @Published private(set) var hasSeenOnboarding = false
     @Published var onboardingReplayRequested = false
@@ -27,7 +29,9 @@ final class ScoreModel: ObservableObject {
 
     private enum Keys {
         static let profile = "Pontico.profile"
+        #if PONTICO_DOUBLE_TAP
         static let inputMethod = "Pontico.inputMethod"
+        #endif
         static let hasSeenOnboarding = "Pontico.hasSeenOnboarding"
         static let hasSeenWorkoutTip = "Pontico.hasSeenWorkoutTip"
         static let generalHome = "Pontico.general.home"
@@ -63,16 +67,17 @@ final class ScoreModel: ObservableObject {
         syncWidgetSnapshot()
     }
 
+    #if PONTICO_DOUBLE_TAP
     func setInputMethod(_ method: ScoreInputMethod) {
-        let resolved = DoubleTapExperiment.isEnabled ? method : .swipe
-        guard resolved != inputMethod else { return }
-        inputMethod = resolved
-        if resolved == .swipe {
+        guard method != inputMethod else { return }
+        inputMethod = method
+        if method == .swipe {
             defaults.removeObject(forKey: Keys.inputMethod)
         } else {
-            defaults.set(resolved.rawValue, forKey: Keys.inputMethod)
+            defaults.set(method.rawValue, forKey: Keys.inputMethod)
         }
     }
+    #endif
 
     func completeOnboarding() {
         guard !hasSeenOnboarding else { return }
@@ -271,13 +276,14 @@ final class ScoreModel: ObservableObject {
            let p = ScoreProfile(rawValue: raw) {
             profile = p
         }
-        if DoubleTapExperiment.isEnabled,
-           let raw = defaults.string(forKey: Keys.inputMethod),
+        #if PONTICO_DOUBLE_TAP
+        if let raw = defaults.string(forKey: Keys.inputMethod),
            let method = ScoreInputMethod(rawValue: raw) {
             inputMethod = method
         } else {
             inputMethod = .swipe
         }
+        #endif
 
         homeScore = defaults.integer(forKey: Keys.generalHome)
         awayScore = defaults.integer(forKey: Keys.generalAway)

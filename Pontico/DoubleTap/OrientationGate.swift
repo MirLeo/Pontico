@@ -1,3 +1,4 @@
+#if PONTICO_DOUBLE_TAP
 import Foundation
 import simd
 
@@ -19,3 +20,4 @@ enum OrientationGate {
         return (open, angleDeg)
     }
 }
+#endif

@@ -1,3 +1,4 @@
+#if PONTICO_DOUBLE_TAP
 import Foundation
 
 struct DeviceMotionSample {
@@ -49,3 +50,4 @@ final class MotionRingBuffer {
         return result
     }
 }
+#endif

@@ -1,3 +1,4 @@
+#if PONTICO_DOUBLE_TAP
 import CoreML
 import CoreMotion
 import Foundation
@@ -260,3 +261,4 @@ final class DoubleTapCNNDetector {
         onDebugSnapshot?(snapshot)
     }
 }
+#endif

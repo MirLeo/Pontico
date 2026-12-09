@@ -1,3 +1,4 @@
+#if PONTICO_DOUBLE_TAP
 import Combine
 import CoreMotion
 import Foundation
@@ -141,3 +142,4 @@ final class DoubleTapMotionService: ObservableObject {
         stop()
     }
 }
+#endif

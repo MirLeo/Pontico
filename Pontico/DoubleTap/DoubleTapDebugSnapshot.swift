@@ -1,3 +1,4 @@
+#if PONTICO_DOUBLE_TAP
 import Foundation
 import os
 
@@ -74,3 +75,4 @@ enum DoubleTapDebugLog {
         }
     }
 }
+#endif

@@ -1,12 +1,8 @@
+#if PONTICO_DOUBLE_TAP
 import Foundation
 
-/// Flip to `true` and rebuild when you want double-tap scoring in Settings.
-/// Leave `false` for every shipping build (Xcode Run, TestFlight, App Store).
-enum DoubleTapExperiment {
-    static let isEnabled = false
-}
-
 /// How the wearer scores a point.
+/// Compiled only when `PONTICO_DOUBLE_TAP` is set in Swift Active Compilation Conditions.
 enum ScoreInputMethod: String, CaseIterable, Codable, Identifiable {
     case swipe
     case doubleHandTap
@@ -24,7 +20,7 @@ enum ScoreInputMethod: String, CaseIterable, Codable, Identifiable {
 
     /// Whether this input method needs Core Motion double-tap detection.
     var usesMotionDoubleTap: Bool {
-        DoubleTapExperiment.isEnabled && motionDetectorKind != nil
+        motionDetectorKind != nil
     }
 
     var motionDetectorKind: DoubleTapDetectorKind? {
@@ -35,3 +31,4 @@ enum ScoreInputMethod: String, CaseIterable, Codable, Identifiable {
         }
     }
 }
+#endif
